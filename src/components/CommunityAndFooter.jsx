@@ -1,14 +1,20 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, MapPin } from 'lucide-react';
-import { FAQS, TESTIMONIALS } from '../data/academyData';
+import { ChevronDown, ChevronUp, Layers } from 'lucide-react';
+import { FAQS, SEGMENT_LEVELS, TRACKS } from '../data/academyData';
 import ecrioLogo from '../assets/ecrio-logo.png';
+
+const SEGMENT_CLASS = {
+  Foundation: 'ea-seg-foundation',
+  Enrichment: 'ea-seg-enrichment',
+  Specialisation: 'ea-seg-specialisation',
+};
 
 export default function CommunityAndFooter({ showFooter = true }) {
   const [openFaq, setOpenFaq] = useState(0);
   const [formState, setFormState] = useState({
     name: '',
     email: '',
-    track: 'Edge AI (iota-e)',
+    track: 'T01: Artificial Intelligence & Machine Learning',
   });
   const [submitted, setSubmitted] = useState(false);
 
@@ -24,19 +30,47 @@ export default function CommunityAndFooter({ showFooter = true }) {
         <div className="ea-container">
           <div className="ea-section-head">
             <div>
-              <span className="ea-section-tag">Outcomes &amp; Voices</span>
-              <h2>Trusted by Edge Architects &amp; Academic Pioneers</h2>
+              <span className="ea-section-tag">3-Tier Curriculum Segmentation</span>
+              <h2>Foundation, Enrichment &amp; Specialisation Explained</h2>
+              <p>
+                Every course is classified into one of three progressive segments, ensuring clean
+                advancement from Foundational prerequisites to Intermediate Enrichment and Advanced
+                Specialisation.
+              </p>
             </div>
           </div>
 
           <div className="ea-testimonials-grid">
-            {TESTIMONIALS.map((item) => (
-              <article key={item.name} className="ea-quote-card">
-                <p className="ea-quote-text">&ldquo;{item.quote}&rdquo;</p>
+            {SEGMENT_LEVELS.map((seg) => (
+              <article key={seg.id} className="ea-quote-card">
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '10px',
+                      marginBottom: '14px',
+                    }}
+                  >
+                    <span className={`ea-seg-pill ${SEGMENT_CLASS[seg.id]}`}>{seg.stage}</span>
+                    <span className="ea-mono" style={{ fontSize: '0.78rem', color: '#4b5563' }}>
+                      {seg.codeRange}
+                    </span>
+                  </div>
+                  <h3 style={{ fontSize: '1.22rem', marginBottom: '8px' }}>{seg.level}</h3>
+                  <p className="ea-quote-text" style={{ marginBottom: '12px' }}>
+                    {seg.summary}
+                  </p>
+                </div>
+
                 <div className="ea-quote-author">
-                  <strong>{item.name}</strong>
-                  <span>{item.role}</span>
-                  <span className="ea-quote-vertical">{item.vertical}</span>
+                  <strong>Typical Project Deliverables</strong>
+                  <span>{seg.deliverables}</span>
+                  <span className="ea-quote-vertical">
+                    <Layers size={12} style={{ verticalAlign: 'middle', marginRight: '5px' }} />
+                    {seg.courseCount} Unique Courses
+                  </span>
                 </div>
               </article>
             ))}
@@ -48,8 +82,8 @@ export default function CommunityAndFooter({ showFooter = true }) {
         <div className="ea-container">
           <div className="ea-section-head" style={{ justifyContent: 'center', textAlign: 'center' }}>
             <div>
-              <span className="ea-section-tag">Frequently Asked Questions</span>
-              <h2>Everything You Need to Get Started</h2>
+              <span className="ea-section-tag">Curriculum FAQ</span>
+              <h2>How Tracks, Pathways &amp; Segments Work</h2>
             </div>
           </div>
 
@@ -80,14 +114,14 @@ export default function CommunityAndFooter({ showFooter = true }) {
           <div className="ea-cta-banner">
             <div>
               <span className="ea-section-tag" style={{ color: '#fca5a5' }}>
-                Launch Your Cohort
+                Start Your Pathway
               </span>
               <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.35rem)', marginBottom: '12px' }}>
-                Ready to Train Your Engineering Team on Ecrio Edge AI?
+                Ready to Launch a Track or Custom Engineering Cohort?
               </h2>
               <p style={{ color: '#cbd5e1', margin: 0 }}>
-                Get instant access to the open foundation modules or request a private sandbox
-                cohort for your enterprise or university lab.
+                Choose any of the 6 tracks across AI &amp; ML, Edge HPC, Industrial IoT, Robotics,
+                Extended Reality, or Software Engineering and receive the full pathway syllabus.
               </p>
             </div>
 
@@ -98,8 +132,8 @@ export default function CommunityAndFooter({ showFooter = true }) {
                     Request Received for {formState.track}
                   </strong>
                   <p style={{ margin: 0, fontSize: '0.9rem', color: '#e2e8f0' }}>
-                    Thank you, {formState.name}. Your Ecrio Academy sandbox invite and syllabus pack
-                    have been queued for {formState.email}.
+                    Thank you, {formState.name}. Curriculum details and pathway schedule for{' '}
+                    {formState.track} have been queued for {formState.email}.
                   </p>
                 </div>
               ) : (
@@ -123,16 +157,17 @@ export default function CommunityAndFooter({ showFooter = true }) {
                     onChange={(e) => setFormState({ ...formState, track: e.target.value })}
                     aria-label="Preferred Track"
                   >
-                    <option value="Edge AI (iota-e)">Track: Edge AI (iota-e)</option>
-                    <option value="Mobile SDK (iota-dm)">Track: Mobile SDK (iota-dm)</option>
-                    <option value="Smart Glass XR (iota-dg)">Track: Smart Glass XR (iota-dg)</option>
-                    <option value="5G & IMS Comms">Track: 5G &amp; IMS Comms</option>
-                    <option value="Enterprise / University Cohort">
-                      Enterprise / University Cohort
+                    {TRACKS.map((track) => (
+                      <option key={track.id} value={`${track.id}: ${track.name}`}>
+                        {track.id}: {track.name}
+                      </option>
+                    ))}
+                    <option value="Full Curriculum (All 6 Tracks & 18 Pathways)">
+                      Full Curriculum (All 6 Tracks &amp; 18 Pathways)
                     </option>
                   </select>
                   <button type="submit" className="ea-btn ea-btn-primary">
-                    Request Academy Access
+                    Request Curriculum Access
                   </button>
                 </>
               )}
@@ -152,74 +187,59 @@ export default function CommunityAndFooter({ showFooter = true }) {
                   <span className="ea-brand-pill">Academy</span>
                 </div>
                 <p style={{ fontSize: '0.88rem', maxWidth: '320px', margin: '0 0 14px' }}>
-                  Official training &amp; certification hub for Ecrio Edge AI Workload SDKs and
-                  standards-compliant real-time communications.
+                  Structured engineering education spanning 6 Tracks, 18 Pathways, 41 Courses, and
+                  131 ordered Modules from Foundation to Specialisation.
                 </p>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem' }}>
-                  <MapPin size={15} color="#df382c" /> Cupertino, California
-                </div>
               </div>
 
               <div>
-                <h5>iota™ Product Suite</h5>
+                <h5>Engineering Tracks</h5>
                 <ul>
-                  <li>
-                    <a href="#tracks">iota-e Edge AI Framework</a>
-                  </li>
-                  <li>
-                    <a href="#tracks">iota-dm Mobile AI SDK</a>
-                  </li>
-                  <li>
-                    <a href="#tracks">iota-dg Smart Glass XR</a>
-                  </li>
-                  <li>
-                    <a href="#labs">3GPP IMS &amp; PTT Core</a>
-                  </li>
+                  {TRACKS.slice(0, 3).map((t) => (
+                    <li key={t.id}>
+                      <a href="#tracks">
+                        {t.id} {t.name}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
               <div>
-                <h5>Academy</h5>
+                <h5>More Tracks</h5>
                 <ul>
-                  <li>
-                    <a href="#courses">Course Catalog</a>
-                  </li>
-                  <li>
-                    <a href="#labs">Capstone Hardware Labs</a>
-                  </li>
-                  <li>
-                    <a href="#programs">Enterprise Bootcamps</a>
-                  </li>
-                  <li>
-                    <a href="#programs">University Partnerships</a>
-                  </li>
+                  {TRACKS.slice(3).map((t) => (
+                    <li key={t.id}>
+                      <a href="#tracks">
+                        {t.id} {t.name}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
               <div>
-                <h5>Industries</h5>
+                <h5>Segmentation</h5>
                 <ul>
                   <li>
-                    <a href="#labs">Manufacturing &amp; Logistics</a>
+                    <a href="#courses">Foundation (Foundational • F01–F09)</a>
                   </li>
                   <li>
-                    <a href="#labs">Oil, Gas &amp; Utilities</a>
+                    <a href="#courses">Enrichment (Intermediate • E01–E13)</a>
                   </li>
                   <li>
-                    <a href="#labs">Defense &amp; First Responders</a>
+                    <a href="#courses">Specialisation (Advanced • S01–S19)</a>
                   </li>
                   <li>
-                    <a href="https://ecrio.com/" target="_blank" rel="noreferrer">
-                      ecrio.com Main Site
-                    </a>
+                    <a href="#capstones">18 Pathway Capstones</a>
                   </li>
                 </ul>
               </div>
             </div>
 
             <div className="ea-footer-bottom">
-              <span>© {new Date().getFullYear()} Ecrio Inc. All rights reserved.</span>
-              <span>Ready to integrate at ecrio.com/academy</span>
+              <span>© {new Date().getFullYear()} Ecrio Academy. All rights reserved.</span>
+              <span>Track → Pathway → Course → Module Curriculum</span>
             </div>
           </div>
         </footer>

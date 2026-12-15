@@ -1,44 +1,85 @@
-import { useState } from 'react';
-import { Award, CheckCircle2, Cpu } from 'lucide-react';
-import { AUDIENCE_TABS, CAPSTONE_LABS } from '../data/academyData';
+import { useMemo, useState } from 'react';
+import { Award, CheckCircle2, Layers } from 'lucide-react';
+import { AUDIENCE_TABS, PATHWAYS, TRACKS } from '../data/academyData';
 
-export default function LabsAndAudience({ onOpenEnroll }) {
-  const [audienceKey, setAudienceKey] = useState('enterprise');
+export default function LabsAndAudience({ onSelectPathway, onOpenEnroll }) {
+  const [selectedTrackFilter, setSelectedTrackFilter] = useState('All');
+  const [audienceKey, setAudienceKey] = useState('segmentation');
   const activeAudience = AUDIENCE_TABS[audienceKey];
+
+  const visiblePathways = useMemo(() => {
+    if (selectedTrackFilter === 'All') return PATHWAYS;
+    return PATHWAYS.filter((p) => p.trackId === selectedTrackFilter);
+  }, [selectedTrackFilter]);
 
   return (
     <>
-      <section id="labs" className="ea-section ea-section-dark">
+      <section id="capstones" className="ea-section ea-section-dark">
         <div className="ea-container">
           <div className="ea-section-head">
             <div>
-              <span className="ea-section-tag">Capstone Projects &amp; Hardware Kits</span>
-              <h2>Build Real-World Edge AI &amp; Tactical Comms Systems</h2>
+              <span className="ea-section-tag">18 Pathway Capstones (P01 – P18)</span>
+              <h2>Real-World Capstone Systems Across Every Pathway</h2>
               <p>
-                Go beyond slides. Every track culminates in deploying a production-grade blueprint
-                across edge gateways, Android field devices, Smart Glasses, and Private 5G cores.
+                Each pathway integrates its Foundation, Enrichment, and Specialisation projects into
+                a cohesive end-to-end engineering capstone.
               </p>
             </div>
           </div>
 
-          <div className="ea-labs-grid">
-            {CAPSTONE_LABS.map((lab) => (
-              <article key={lab.id} className="ea-lab-card">
+          <div className="ea-explorer-track-tabs" style={{ marginBottom: '26px' }}>
+            <button
+              type="button"
+              className={`ea-explorer-tab ${selectedTrackFilter === 'All' ? 'active' : ''}`}
+              onClick={() => setSelectedTrackFilter('All')}
+            >
+              All 18 Capstones
+            </button>
+            {TRACKS.map((track) => (
+              <button
+                key={track.id}
+                type="button"
+                className={`ea-explorer-tab ${selectedTrackFilter === track.id ? 'active' : ''}`}
+                onClick={() => setSelectedTrackFilter(track.id)}
+              >
+                <span className="ea-mono">{track.id}</span> {track.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="ea-capstones-grid">
+            {visiblePathways.map((pw) => (
+              <article key={pw.id} className="ea-lab-card">
                 <div className="ea-lab-header">
-                  <span className="ea-lab-badge">{lab.badge}</span>
-                  <span className="ea-lab-sdk">{lab.sdk}</span>
+                  <span className="ea-lab-badge">
+                    {pw.trackId} • {pw.trackName}
+                  </span>
+                  <span className="ea-lab-sdk">{pw.id}</span>
                 </div>
-                <h3>{lab.title}</h3>
+                <h3>{pw.capstone}</h3>
                 <div className="ea-lab-hw">
-                  <Cpu size={15} /> Hardware Profile: {lab.hardware}
+                  <Layers size={15} /> Pathway: {pw.name}
                 </div>
-                <p className="ea-lab-desc">{lab.description}</p>
                 <div className="ea-lab-metrics">
-                  {lab.metrics.map((metric) => (
-                    <span key={metric} className="ea-lab-metric">
-                      {metric}
-                    </span>
-                  ))}
+                  <span className="ea-lab-metric ea-lab-metric-found">
+                    Foundation: {pw.segmentCounts.Foundation}
+                  </span>
+                  <span className="ea-lab-metric ea-lab-metric-enrich">
+                    Enrichment: {pw.segmentCounts.Enrichment}
+                  </span>
+                  <span className="ea-lab-metric ea-lab-metric-spec">
+                    Specialisation: {pw.segmentCounts.Specialisation}
+                  </span>
+                </div>
+                <div style={{ marginTop: '6px' }}>
+                  <button
+                    type="button"
+                    className="ea-inline-link-btn"
+                    style={{ color: '#ff6b5b', fontSize: '0.84rem' }}
+                    onClick={() => onSelectPathway(pw.id)}
+                  >
+                    Inspect {pw.courseCount}-Course Sequence →
+                  </button>
                 </div>
               </article>
             ))}
@@ -50,38 +91,38 @@ export default function LabsAndAudience({ onOpenEnroll }) {
         <div className="ea-container">
           <div className="ea-section-head">
             <div>
-              <span className="ea-section-tag">Ecosystem Enablement</span>
-              <h2>Built for Enterprises, Universities &amp; Certified Engineers</h2>
+              <span className="ea-section-tag">Curriculum Segmentation &amp; Delivery</span>
+              <h2>Structured Around Foundation, Enrichment &amp; Specialisation</h2>
               <p>
-                Tailored training delivery for global system integrators, industrial operations
-                teams, and academic research laboratories.
+                Designed for progressive mastery—whether onboarding engineering teams, structuring
+                academic cohorts, or mapping prerequisite-aware technical pathways.
               </p>
             </div>
           </div>
 
           <div className="ea-audience-box">
             <div>
-              <div className="ea-audience-tabs" role="tablist" aria-label="Program Audience">
+              <div className="ea-audience-tabs" role="tablist" aria-label="Program Overview">
+                <button
+                  type="button"
+                  className={`ea-audience-tab ${audienceKey === 'segmentation' ? 'active' : ''}`}
+                  onClick={() => setAudienceKey('segmentation')}
+                >
+                  3-Stage Segmentation
+                </button>
                 <button
                   type="button"
                   className={`ea-audience-tab ${audienceKey === 'enterprise' ? 'active' : ''}`}
                   onClick={() => setAudienceKey('enterprise')}
                 >
-                  Enterprise &amp; Partners
+                  Engineering Teams
                 </button>
                 <button
                   type="button"
                   className={`ea-audience-tab ${audienceKey === 'university' ? 'active' : ''}`}
                   onClick={() => setAudienceKey('university')}
                 >
-                  Universities &amp; Labs
-                </button>
-                <button
-                  type="button"
-                  className={`ea-audience-tab ${audienceKey === 'certification' ? 'active' : ''}`}
-                  onClick={() => setAudienceKey('certification')}
-                >
-                  ECE Certification
+                  Academic &amp; Labs
                 </button>
               </div>
 
@@ -97,36 +138,47 @@ export default function LabsAndAudience({ onOpenEnroll }) {
                 ))}
               </ul>
 
-              <button type="button" className="ea-btn ea-btn-primary" onClick={onOpenEnroll}>
+              <button
+                type="button"
+                className="ea-btn ea-btn-primary"
+                onClick={
+                  audienceKey === 'segmentation'
+                    ? () => {
+                        const el = document.getElementById('pathways');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    : onOpenEnroll
+                }
+              >
                 {activeAudience.cta}
               </button>
             </div>
 
             <div className="ea-cert-preview">
               <div className="ea-cert-seal">
-                <Award size={16} /> Verified Credential Preview
+                <Award size={16} /> Curriculum Progression Model
               </div>
-              <h4>Ecrio Certified Engineer (ECE)</h4>
+              <h4>Track → Pathway → Course → Module</h4>
               <p>
-                Awarded upon completing practical edge workload &amp; real-time IMS integration
-                assessments in the Ecrio Academy sandbox.
+                Every pathway transitions learners through three clearly defined competency stages
+                toward a verified capstone system.
               </p>
               <div className="ea-cert-meta-grid">
                 <div>
-                  <span>Specializations</span>
-                  <strong>iota-e • iota-dm • iota-dg</strong>
+                  <span>Foundation (9 Courses)</span>
+                  <strong>Foundational • F01–F09</strong>
                 </div>
                 <div>
-                  <span>Validation Format</span>
-                  <strong>Live Lab Practical</strong>
+                  <span>Enrichment (13 Courses)</span>
+                  <strong>Intermediate • E01–E13</strong>
                 </div>
                 <div>
-                  <span>Standards Covered</span>
-                  <strong>3GPP / GSMA IMS &amp; ONNX</strong>
+                  <span>Specialisation (19 Courses)</span>
+                  <strong>Advanced • S01–S19</strong>
                 </div>
                 <div>
-                  <span>Issued By</span>
-                  <strong>Ecrio Academy, Cupertino</strong>
+                  <span>Scope</span>
+                  <strong>6 Tracks • 18 Pathways • 131 Modules</strong>
                 </div>
               </div>
             </div>

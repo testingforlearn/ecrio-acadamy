@@ -1,31 +1,26 @@
-import { ArrowRight, CheckCircle2, Cpu, Glasses, Radio, Smartphone, Sparkles } from 'lucide-react';
-import { ECOSYSTEM_PARTNERS } from '../data/academyData';
+import {
+  ArrowRight,
+  Bot,
+  CheckCircle2,
+  Cpu,
+  Glasses,
+  Layers,
+  Network,
+  Smartphone,
+  Sparkles,
+} from 'lucide-react';
+import { ECOSYSTEM_PARTNERS, SEGMENT_LEVELS, TRACKS } from '../data/academyData';
 
-export default function HeroSection({ onSelectTrack, onOpenEnroll }) {
-  const sdkPreview = [
-    {
-      id: 'iota-e',
-      icon: Cpu,
-      name: 'iota-e Edge AI Framework',
-      desc: 'ONNX Vision, Predictive Maintenance & Edge Gateways',
-      chip: 'Intel • NVIDIA • Qualcomm',
-    },
-    {
-      id: 'iota-dm',
-      icon: Smartphone,
-      name: 'iota-dm Mobile AI SDK',
-      desc: 'On-Device SLMs, Android Frontline & VoNR / PTT',
-      chip: 'Android + NPU',
-    },
-    {
-      id: 'iota-dg',
-      icon: Glasses,
-      name: 'iota-dg Smart Glass XR SDK',
-      desc: 'Hands-Free Spatial Overlays & Real-Time Alerts',
-      chip: 'Wearable XR',
-    },
-  ];
+const TRACK_ICONS = {
+  T01: Bot,
+  T02: Cpu,
+  T03: Network,
+  T04: Layers,
+  T05: Glasses,
+  T06: Smartphone,
+};
 
+export default function HeroSection({ onSelectTrack, onSelectSegment, onOpenEnroll }) {
   return (
     <section id="top" className="ea-hero">
       <div className="ea-hero-grid-bg" />
@@ -34,84 +29,97 @@ export default function HeroSection({ onSelectTrack, onOpenEnroll }) {
           <div>
             <div className="ea-eyebrow">
               <Sparkles size={15} />
-              Ecrio Academy • Edge AI &amp; Mission-Critical Comms
+              Track → Pathway → Course → Module Curriculum
             </div>
             <h1>
-              Master <span className="ea-gradient-text">Edge AI Workloads</span> &amp; Real-Time
-              Communications
+              Structured Mastery from <span className="ea-gradient-text">Foundation</span> to
+              Production Specialisation
             </h1>
             <p className="ea-hero-sub">
-              Practical, sandbox-driven engineering certification for building production Edge AI
-              pipelines, on-device Small Language Models, Smart Glass XR apps, and 3GPP IMS /
-              Private 5G communications with Ecrio&apos;s <code>iota</code> suite.
+              Explore a prerequisite-aware engineering curriculum spanning <strong>6 tracks</strong>,{' '}
+              <strong>18 guided pathways</strong>, <strong>41 modular courses</strong>, and{' '}
+              <strong>131 ordered modules</strong> across AI/ML, Edge HPC, Industrial IoT, Robotics,
+              Extended Reality, and Software Engineering.
             </p>
 
             <div className="ea-hero-actions">
-              <a href="#courses" className="ea-btn ea-btn-primary">
-                Explore Programs <ArrowRight size={17} />
+              <a href="#pathways" className="ea-btn ea-btn-primary">
+                Explore Pathways <ArrowRight size={17} />
               </a>
               <button type="button" className="ea-btn ea-btn-outline-light" onClick={onOpenEnroll}>
-                Book Enterprise Bootcamp
+                Request Curriculum Access
               </button>
             </div>
 
             <div className="ea-hero-highlights">
-              <span>
-                <CheckCircle2 size={16} color="#34d399" /> Cloud Edge Sandboxes Included
-              </span>
-              <span>
-                <CheckCircle2 size={16} color="#34d399" /> Ecrio Certified Engineer (ECE)
-              </span>
-              <span>
-                <CheckCircle2 size={16} color="#34d399" /> Cupertino Curriculum Standards
-              </span>
+              {SEGMENT_LEVELS.map((seg) => (
+                <button
+                  key={seg.id}
+                  type="button"
+                  onClick={() => onSelectSegment(seg.id)}
+                  className="ea-hero-segment-pill"
+                  title={`Filter courses by ${seg.id} (${seg.level})`}
+                >
+                  <CheckCircle2 size={15} color="#34d399" />
+                  <span>
+                    <strong>{seg.id}</strong> ({seg.level} • {seg.courseCount})
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
 
-          <div className="ea-hero-panel" aria-label="Ecrio Academy SDK Curriculum Preview">
+          <div className="ea-hero-panel" aria-label="Curriculum Tracks Overview">
             <div className="ea-panel-header">
               <div>
-                <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>INTERACTIVE CURRICULUM</div>
+                <div style={{ fontSize: '0.76rem', color: '#94a3b8', letterSpacing: '0.06em' }}>
+                  CURRICULUM ARCHITECTURE
+                </div>
                 <strong style={{ fontSize: '1.04rem', color: '#f8fafc' }}>
-                  Ecrio iota™ Developer Pathways
+                  6 Engineering Tracks (T01 – T06)
                 </strong>
               </div>
-              <span className="ea-live-dot">Lab Sandbox Live</span>
+              <span className="ea-live-dot">18 Pathways</span>
             </div>
 
-            <div className="ea-sdk-stack">
-              {sdkPreview.map((item) => {
-                const Icon = item.icon;
+            <div className="ea-sdk-stack ea-hero-tracks-list">
+              {TRACKS.map((track) => {
+                const Icon = TRACK_ICONS[track.id] || Cpu;
                 return (
                   <button
-                    key={item.id}
+                    key={track.id}
                     type="button"
                     className="ea-sdk-item"
-                    onClick={() => onSelectTrack(item.id)}
+                    onClick={() => onSelectTrack(track.id)}
                     style={{ textAlign: 'left', width: '100%' }}
                   >
                     <div className="ea-sdk-item-left">
                       <span className="ea-sdk-icon">
-                        <Icon size={20} />
+                        <Icon size={18} />
                       </span>
                       <div>
-                        <h4>{item.name}</h4>
-                        <p>{item.desc}</p>
+                        <h4>
+                          <span className="ea-mono" style={{ color: '#ff6b5b', marginRight: '6px' }}>
+                            {track.id}
+                          </span>
+                          {track.name}
+                        </h4>
+                        <p>{track.focus}</p>
                       </div>
                     </div>
-                    <span className="ea-sdk-chip">{item.chip}</span>
+                    <span className="ea-sdk-chip">{track.pathwayIds.length} Pathways</span>
                   </button>
                 );
               })}
             </div>
 
             <div className="ea-panel-footer">
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                <Radio size={16} color="#ff6b5b" />
-                Includes 3GPP IMS, VoLTE/VoNR &amp; MCPTT server labs
+              <span>
+                Prerequisite-aware progression: <strong>Foundation</strong> →{' '}
+                <strong>Enrichment</strong> → <strong>Specialisation</strong>
               </span>
-              <a href="#labs" style={{ color: '#ff6b5b', fontWeight: 600, whiteSpace: 'nowrap' }}>
-                View Labs →
+              <a href="#courses" style={{ color: '#ff6b5b', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                All 41 Courses →
               </a>
             </div>
           </div>
@@ -119,7 +127,7 @@ export default function HeroSection({ onSelectTrack, onOpenEnroll }) {
 
         <div className="ea-partner-strip">
           <div className="ea-partner-label">
-            Curriculum Built Around Ecrio&apos;s Hardware &amp; Standards Ecosystem
+            Core Platforms, Runtimes &amp; Toolchains Covered Across Pathways
           </div>
           <div className="ea-partner-grid">
             {ECOSYSTEM_PARTNERS.map((partner) => (

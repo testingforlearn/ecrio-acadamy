@@ -1,64 +1,126 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Clock, Search } from 'lucide-react';
-import { COURSES } from '../data/academyData';
+import { BookOpen, GitBranch, Search } from 'lucide-react';
+import { COURSES, PATHWAYS, TRACKS } from '../data/academyData';
 
-const CATEGORIES = [
-  'All Programs',
-  'Edge AI (iota-e)',
-  'Mobile SDK (iota-dm)',
-  'Smart Glass XR (iota-dg)',
-  '5G & IMS Comms',
-  'Workshops & Labs',
+const SEGMENTS = [
+  { id: 'All', label: 'All Segments (41)' },
+  { id: 'Foundation', label: 'Foundation • Foundational (9)' },
+  { id: 'Enrichment', label: 'Enrichment • Intermediate (13)' },
+  { id: 'Specialisation', label: 'Specialisation • Advanced (19)' },
 ];
 
-const LEVELS = ['All Levels', 'Foundations', 'Intermediate', 'Advanced'];
+const SEGMENT_CLASS = {
+  Foundation: 'ea-seg-foundation',
+  Enrichment: 'ea-seg-enrichment',
+  Specialisation: 'ea-seg-specialisation',
+};
 
-export default function CourseCatalog({ activeCategory, onCategoryChange, onSelectCourse }) {
-  const [selectedLevel, setSelectedLevel] = useState('All Levels');
+export default function CourseCatalog({
+  activeTrack,
+  onTrackChange,
+  activePathway,
+  onPathwayChange,
+  activeSegment,
+  onSegmentChange,
+  onSelectCourse,
+}) {
   const [query, setQuery] = useState('');
+
+  const availablePathways = useMemo(() => {
+    if (activeTrack === 'All') return PATHWAYS;
+    return PATHWAYS.filter((p) => p.trackId === activeTrack);
+  }, [activeTrack]);
 
   const filteredCourses = useMemo(() => {
     const q = query.trim().toLowerCase();
+
+    // If a specific pathway is selected, preserve its exact prerequisite-aware Sequence order
+    if (activePathway !== 'All') {
+      const pw = PATHWAYS.find((p) => p.id === activePathway);
+      if (!pw) return [];
+      return pw.entries
+        .map((entry) => {
+          const fullCourse = COURSES.find((c) => c.id === entry.courseId);
+          return fullCourse ? { ...fullCourse, activeSeq: entry.seq } : null;
+        })
+        .filter(Boolean)
+        .filter((course) => {
+          const segMatch = activeSegment === 'All' || course.segment === activeSegment;
+          const queryMatch =
+            !q ||
+            course.id.toLowerCase().includes(q) ||
+            course.title.toLowerCase().includes(q) ||
+            course.project.toLowerCase().includes(q) ||
+            course.modules.some((m) => m.toLowerCase().includes(q));
+          return segMatch && queryMatch;
+        });
+    }
+
     return COURSES.filter((course) => {
-      const catMatch =
-        activeCategory === 'All Programs' || course.category === activeCategory;
-      const lvlMatch = selectedLevel === 'All Levels' || course.level === selectedLevel;
+      const trackMatch = activeTrack === 'All' || course.trackIds.includes(activeTrack);
+      const segMatch = activeSegment === 'All' || course.segment === activeSegment;
       const queryMatch =
         !q ||
+        course.id.toLowerCase().includes(q) ||
         course.title.toLowerCase().includes(q) ||
-        course.summary.toLowerCase().includes(q) ||
-        course.tags.some((t) => t.toLowerCase().includes(q));
-      return catMatch && lvlMatch && queryMatch;
+        course.project.toLowerCase().includes(q) ||
+        course.modules.some((m) => m.toLowerCase().includes(q));
+      return trackMatch && segMatch && queryMatch;
     });
-  }, [activeCategory, selectedLevel, query]);
+  }, [activeTrack, activePathway, activeSegment, query]);
 
   return (
     <section id="courses" className="ea-section ea-section-light">
       <div className="ea-container">
         <div className="ea-section-head">
           <div>
-            <span className="ea-section-tag">Courses &amp; Hands-On Workshops</span>
-            <h2>Industry-Ready SDK Training &amp; Live Lab Sprints</h2>
+            <span className="ea-section-tag">Full Course Catalog (F01 – S19)</span>
+            <h2>41 Modular Courses Across Foundation, Enrichment &amp; Specialisation</h2>
             <p>
-              Filter by Ecrio SDK track, engineering level, or topic. Click any course to inspect the
-              full module syllabus and reserve a sandbox seat.
+              Filter by Track, Pathway, or Segment level. Selecting a Pathway orders courses by
+              their exact prerequisite-aware sequence. Click any course to inspect its modules and
+              deliverables.
             </p>
           </div>
         </div>
 
         <div className="ea-catalog-controls">
+          <div className="ea-tabs" role="tablist" aria-label="Filter by Track">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTrack === 'All'}
+              className={`ea-tab-btn ${activeTrack === 'All' ? 'active' : ''}`}
+              onClick={() => onTrackChange('All')}
+            >
+              All Tracks (6)
+            </button>
+            {TRACKS.map((track) => (
+              <button
+                key={track.id}
+                type="button"
+                role="tab"
+                aria-selected={activeTrack === track.id}
+                className={`ea-tab-btn ${activeTrack === track.id ? 'active' : ''}`}
+                onClick={() => onTrackChange(track.id)}
+              >
+                <span className="ea-mono">{track.id}</span> {track.name}
+              </button>
+            ))}
+          </div>
+
           <div className="ea-filter-row">
-            <div className="ea-tabs" role="tablist" aria-label="Course Categories">
-              {CATEGORIES.map((category) => (
+            <div className="ea-tabs" role="tablist" aria-label="Filter by Segment">
+              {SEGMENTS.map((seg) => (
                 <button
-                  key={category}
+                  key={seg.id}
                   type="button"
                   role="tab"
-                  aria-selected={activeCategory === category}
-                  className={`ea-tab-btn ${activeCategory === category ? 'active' : ''}`}
-                  onClick={() => onCategoryChange(category)}
+                  aria-selected={activeSegment === seg.id}
+                  className={`ea-tab-btn ea-tab-btn-sm ${activeSegment === seg.id ? 'active' : ''}`}
+                  onClick={() => onSegmentChange(seg.id)}
                 >
-                  {category}
+                  {seg.label}
                 </button>
               ))}
             </div>
@@ -68,26 +130,60 @@ export default function CourseCatalog({ activeCategory, onCategoryChange, onSele
                 <Search size={16} />
                 <input
                   type="search"
-                  placeholder="Search ONNX, SLM, VoNR, PTT..."
+                  placeholder="Search F01, OpenVINO, MCP, ROS 2..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  aria-label="Search courses"
+                  aria-label="Search courses and modules"
                 />
               </div>
+
               <select
                 className="ea-select"
-                value={selectedLevel}
-                onChange={(e) => setSelectedLevel(e.target.value)}
-                aria-label="Filter by difficulty level"
+                value={activePathway}
+                onChange={(e) => onPathwayChange(e.target.value)}
+                aria-label="Filter by Pathway"
               >
-                {LEVELS.map((lvl) => (
-                  <option key={lvl} value={lvl}>
-                    {lvl}
+                <option value="All">
+                  All Pathways ({availablePathways.length})
+                </option>
+                {availablePathways.map((pw) => (
+                  <option key={pw.id} value={pw.id}>
+                    {pw.id}: {pw.name}
                   </option>
                 ))}
               </select>
             </div>
           </div>
+        </div>
+
+        <div className="ea-catalog-status">
+          <span>
+            Showing <strong>{filteredCourses.length}</strong>{' '}
+            {filteredCourses.length === 1 ? 'course' : 'courses'}
+            {activePathway !== 'All' && (
+              <>
+                {' '}
+                in sequence order for <strong className="ea-mono">{activePathway}</strong>
+              </>
+            )}
+          </span>
+          {(activeTrack !== 'All' ||
+            activePathway !== 'All' ||
+            activeSegment !== 'All' ||
+            query.trim() !== '') && (
+            <button
+              type="button"
+              className="ea-inline-link-btn ea-inline-link-primary"
+              onClick={() => {
+                onTrackChange('All');
+                onPathwayChange('All');
+                onSegmentChange('All');
+                setQuery('');
+              }}
+            >
+              Reset All Filters
+            </button>
+          )}
         </div>
 
         {filteredCourses.length === 0 ? (
@@ -102,14 +198,15 @@ export default function CourseCatalog({ activeCategory, onCategoryChange, onSele
           >
             <h3 style={{ marginBottom: '8px' }}>No matching courses found</h3>
             <p style={{ color: '#475569', marginBottom: '16px' }}>
-              Try clearing your search filter or switching back to All Programs.
+              Try clearing your search query or switching back to All Tracks and All Segments.
             </p>
             <button
               type="button"
               className="ea-btn ea-btn-outline-dark"
               onClick={() => {
-                onCategoryChange('All Programs');
-                setSelectedLevel('All Levels');
+                onTrackChange('All');
+                onPathwayChange('All');
+                onSegmentChange('All');
                 setQuery('');
               }}
             >
@@ -121,39 +218,51 @@ export default function CourseCatalog({ activeCategory, onCategoryChange, onSele
             {filteredCourses.map((course) => (
               <article key={course.id} className="ea-course-card">
                 <div className="ea-course-top">
-                  <span className="ea-course-cat">{course.category}</span>
-                  <span className="ea-course-level">{course.level}</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <span className="ea-course-id ea-mono">{course.id}</span>
+                    {course.activeSeq && (
+                      <span className="ea-seq-badge">Seq {course.activeSeq}</span>
+                    )}
+                  </div>
+                  <span className={`ea-seg-pill ${SEGMENT_CLASS[course.segment]}`}>
+                    {course.segment} • {course.levelLabel}
+                  </span>
                 </div>
 
                 <h3>{course.title}</h3>
-                <p className="ea-course-summary">{course.summary}</p>
+                <p className="ea-course-summary">{course.project}</p>
 
                 <div className="ea-tag-row">
-                  {course.tags.map((tag) => (
-                    <span key={tag} className="ea-tag-chip">
-                      {tag}
+                  {course.modules.slice(0, 3).map((mod) => (
+                    <span key={mod} className="ea-tag-chip">
+                      {mod}
                     </span>
                   ))}
+                  {course.modules.length > 3 && (
+                    <span className="ea-tag-chip">+{course.modules.length - 3} more</span>
+                  )}
                 </div>
 
                 <div className="ea-course-meta">
                   <span>
-                    <Clock size={14} /> {course.duration}
+                    <BookOpen size={14} /> {course.modules.length}{' '}
+                    {course.modules.length === 1 ? 'Module' : 'Modules'}
                   </span>
                   <span>
-                    <BookOpen size={14} /> {course.format}
+                    <GitBranch size={14} /> {course.pathwayIds.length}{' '}
+                    {course.pathwayIds.length === 1 ? 'Pathway' : 'Pathways'}
                   </span>
                 </div>
 
                 <div className="ea-course-actions">
-                  <span className="ea-price-label">{course.price}</span>
+                  <span className="ea-origin-label">{course.trackIds.join(' · ')}</span>
                   <button
                     type="button"
                     className="ea-btn ea-btn-primary"
                     style={{ padding: '9px 15px', fontSize: '0.84rem' }}
                     onClick={() => onSelectCourse(course)}
                   >
-                    Syllabus &amp; Enroll
+                    Modules &amp; Pathways
                   </button>
                 </div>
               </article>

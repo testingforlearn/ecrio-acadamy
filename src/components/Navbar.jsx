@@ -7,9 +7,10 @@ export default function Navbar({ onOpenEnroll }) {
 
   const navItems = [
     { label: 'Tracks', href: '#tracks' },
+    { label: 'Pathways', href: '#pathways' },
     { label: 'Courses', href: '#courses' },
-    { label: 'Hands-On Labs', href: '#labs' },
-    { label: 'Enterprise & Uni', href: '#programs' },
+    { label: 'Capstones', href: '#capstones' },
+    { label: 'Segmentation', href: '#programs' },
     { label: 'FAQ', href: '#faq' },
   ];
 
@@ -28,17 +29,27 @@ export default function Navbar({ onOpenEnroll }) {
               {item.label}
             </a>
           ))}
-          <a href="https://ecrio.com/" target="_blank" rel="noreferrer">
-            ecrio.com <ArrowUpRight size={14} style={{ verticalAlign: 'middle' }} />
+          <a
+            href="https://ecrio.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="ea-nav-external"
+          >
+            <span>ecrio.com</span>
+            <ArrowUpRight size={14} />
           </a>
         </nav>
 
         <div className="ea-nav-actions">
-          <a href="#courses" className="ea-btn ea-btn-outline-dark">
-            Browse Catalog
+          <a href="#courses" className="ea-btn ea-btn-outline-dark ea-btn-nav">
+            Course Catalog
           </a>
-          <button type="button" className="ea-btn ea-btn-primary" onClick={onOpenEnroll}>
-            Start Free Lab
+          <button
+            type="button"
+            className="ea-btn ea-btn-primary ea-btn-nav"
+            onClick={onOpenEnroll}
+          >
+            Request Access
           </button>
         </div>
 
@@ -46,6 +57,7 @@ export default function Navbar({ onOpenEnroll }) {
           type="button"
           className="ea-mobile-toggle"
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
         >
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -59,19 +71,35 @@ export default function Navbar({ onOpenEnroll }) {
               {item.label}
             </a>
           ))}
-          <a href="https://ecrio.com/" target="_blank" rel="noreferrer">
-            Main Ecrio Site
-          </a>
-          <button
-            type="button"
-            className="ea-btn ea-btn-primary"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenEnroll();
-            }}
+          <a
+            href="https://ecrio.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="ea-nav-external"
+            onClick={() => setMobileOpen(false)}
           >
-            Start Free Lab
-          </button>
+            <span>ecrio.com</span>
+            <ArrowUpRight size={14} />
+          </a>
+          <div className="ea-mobile-actions">
+            <a
+              href="#courses"
+              className="ea-btn ea-btn-outline-dark"
+              onClick={() => setMobileOpen(false)}
+            >
+              Course Catalog
+            </a>
+            <button
+              type="button"
+              className="ea-btn ea-btn-primary"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenEnroll();
+              }}
+            >
+              Request Access
+            </button>
+          </div>
         </div>
       )}
     </header>
