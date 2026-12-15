@@ -32,6 +32,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -41,6 +42,12 @@ body {
   background: var(--ea-bg-white);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.ecrio-academy-root {
+  overflow-x: clip;
+  width: 100%;
 }
 
 h1,
@@ -1821,12 +1828,175 @@ button {
   .ea-capstones-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .ea-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ea-hero-layout > *,
+  .ea-audience-box > *,
+  .ea-cta-banner > * {
+    min-width: 0;
+  }
 }
 
 @media (max-width: 760px) {
+  .ea-container {
+    padding: 0 16px;
+  }
+
+  .ea-navbar-inner {
+    height: 68px;
+    gap: 12px;
+  }
+
+  .ea-logo-img {
+    height: 26px;
+  }
+
+  .ea-hero {
+    padding: 52px 0 46px;
+  }
+
+  .ea-hero-panel {
+    padding: 18px 16px;
+  }
+
+  .ea-panel-header,
+  .ea-panel-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ea-section {
+    padding: 56px 0;
+  }
+
+  .ea-section-head {
+    margin-bottom: 28px;
+  }
+
   .ea-tracks-grid-6,
   .ea-stage-columns,
   .ea-capstones-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ea-partner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ea-search-level {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ea-search-box,
+  .ea-search-box input,
+  .ea-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ea-catalog-status {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ea-course-meta,
+  .ea-course-actions,
+  .ea-track-meta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ea-pathway-banner {
+    padding: 18px 16px;
+  }
+
+  .ea-capstone-box {
+    width: 100%;
+  }
+
+  .ea-pathway-select-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ea-stage-col {
+    padding: 14px;
+  }
+
+  .ea-audience-box {
+    padding: 22px 18px;
+    gap: 24px;
+  }
+
+  .ea-cert-preview {
+    padding: 20px 18px;
+  }
+
+  .ea-modal-backdrop {
+    padding: 12px;
+  }
+
+  .ea-modal {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .ea-modal-pathway-item {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .ea-stats-grid,
+  .ea-partner-grid,
+  .ea-cert-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ea-hero-actions .ea-btn {
+    width: 100%;
+  }
+
+  .ea-sdk-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ea-tab-btn,
+  .ea-explorer-tab {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+  }
+
+  .ea-audience-tabs {
+    width: 100%;
+  }
+
+  .ea-audience-tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .ea-cta-form {
+    padding: 16px;
+  }
+
+  .ea-modal form input,
+  .ea-modal form button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ea-mobile-actions .ea-btn {
+    width: 100%;
   }
 }
