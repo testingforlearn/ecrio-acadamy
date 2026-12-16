@@ -5,6 +5,7 @@ import { BEGINNER_SUGGESTIONS, MEGA_MENU_GOALS, TRACKS } from '../data/academyDa
 
 export default function Navbar({ currentPath, onNavigate, onSelectSegment, onOpenEnroll }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExploreOpen, setMobileExploreOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const navRef = useRef(null);
 
@@ -14,7 +15,7 @@ export default function Navbar({ currentPath, onNavigate, onSelectSegment, onOpe
     { label: 'Pathways', route: '/pathways' },
     { label: 'Courses', route: '/courses' },
     { label: 'Capstones', route: '/capstones' },
-    { label: 'Programs & FAQ', route: '/programs' },
+    { label: 'Programs', route: '/programs' },
   ];
 
   useEffect(() => {
@@ -44,12 +45,14 @@ export default function Navbar({ currentPath, onNavigate, onSelectSegment, onOpe
 
   const handleNav = (route) => {
     setMobileOpen(false);
+    setMobileExploreOpen(false);
     setMegaOpen(false);
     onNavigate(route);
   };
 
   const handleSuggestion = (item) => {
     setMobileOpen(false);
+    setMobileExploreOpen(false);
     setMegaOpen(false);
     if (item.route) {
       onNavigate(item.route);
@@ -76,22 +79,22 @@ export default function Navbar({ currentPath, onNavigate, onSelectSegment, onOpe
       onMouseLeave={() => setMegaOpen(false)}
     >
       <div className="ea-container ea-navbar-inner">
-        <button
-          type="button"
-          className="ea-brand"
-          style={{ border: 'none', background: 'transparent', padding: 0, cursor: 'pointer' }}
-          aria-label="Ecrio Academy Home"
-          onClick={() => handleNav('/')}
-        >
-          <img src={ecrioLogo} alt="Ecrio" className="ea-logo-img" />
-          <span className="ea-brand-divider" aria-hidden="true" />
-          <span className="ea-brand-pill">Academy</span>
-        </button>
-
-        <nav className="ea-nav-links" aria-label="Primary Navigation">
+        <div className="ea-nav-left">
           <button
             type="button"
-            className={`ea-explore-trigger ${megaOpen ? 'open' : ''}`}
+            className="ea-brand"
+            style={{ border: 'none', background: 'transparent', padding: 0, cursor: 'pointer' }}
+            aria-label="Ecrio Academy Home"
+            onClick={() => handleNav('/')}
+          >
+            <img src={ecrioLogo} alt="Ecrio" className="ea-logo-img" />
+            <span className="ea-brand-divider" aria-hidden="true" />
+            <span className="ea-brand-pill">Academy</span>
+          </button>
+
+          <button
+            type="button"
+            className={`ea-explore-trigger ea-desktop-only ${megaOpen ? 'open' : ''}`}
             aria-expanded={megaOpen}
             onMouseEnter={() => setMegaOpen(true)}
             onClick={() => setMegaOpen((prev) => !prev)}
@@ -100,7 +103,9 @@ export default function Navbar({ currentPath, onNavigate, onSelectSegment, onOpe
             <span>Explore</span>
             <ChevronDown size={14} className={megaOpen ? 'ea-rotated' : ''} />
           </button>
+        </div>
 
+        <nav className="ea-nav-links" aria-label="Primary Navigation">
           {navItems.map((item) => (
             <button
               key={item.route}
@@ -123,13 +128,6 @@ export default function Navbar({ currentPath, onNavigate, onSelectSegment, onOpe
         </nav>
 
         <div className="ea-nav-actions">
-          <button
-            type="button"
-            className="ea-btn ea-btn-outline-dark ea-btn-nav"
-            onClick={() => handleNav('/courses')}
-          >
-            Course Catalog
-          </button>
           <button
             type="button"
             className="ea-btn ea-btn-primary ea-btn-nav"
@@ -218,37 +216,75 @@ export default function Navbar({ currentPath, onNavigate, onSelectSegment, onOpe
         </div>
       )}
 
-      {/* Mobile Drawer */}
+      {/* Responsive Mobile & Tablet Drawer */}
       {mobileOpen && (
         <div className="ea-mobile-menu">
+          <button
+            type="button"
+            className={`ea-explore-trigger ${mobileExploreOpen ? 'open' : ''}`}
+            style={{ width: '100%', justifyContent: 'space-between' }}
+            aria-expanded={mobileExploreOpen}
+            onClick={() => setMobileExploreOpen((prev) => !prev)}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+              <Compass size={15} /> Explore by Goal, Track &amp; Beginner Paths
+            </span>
+            <ChevronDown size={15} className={mobileExploreOpen ? 'ea-rotated' : ''} />
+          </button>
+
+          {mobileExploreOpen && (
+            <div className="ea-mobile-explore-panel">
+              <div className="ea-mega-col-title" style={{ marginBottom: '6px' }}>
+                Explore by Track
+              </div>
+              <div className="ea-mobile-explore-grid">
+                {TRACKS.map((track) => (
+                  <button
+                    key={track.id}
+                    type="button"
+                    className="ea-mobile-suggest-link"
+                    onClick={() => handleNav(`/tracks/${track.id}`)}
+                  >
+                    <strong>
+                      {track.name} <small className="ea-code-muted">({track.id})</small>
+                    </strong>
+                    <span>
+                      {track.pathwayIds.length} Pathways • {track.courseCount} Courses
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="ea-mega-col-title" style={{ margin: '12px 0 6px' }}>
+                New to This? Start Here
+              </div>
+              <div className="ea-mobile-explore-grid">
+                {BEGINNER_SUGGESTIONS.map((item) => (
+                  <button
+                    key={item.title}
+                    type="button"
+                    className="ea-mobile-suggest-link"
+                    onClick={() => handleSuggestion(item)}
+                  >
+                    <strong>{item.title}</strong>
+                    <span>{item.sub}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {navItems.map((item) => (
             <button
               key={item.route}
               type="button"
               className={`ea-nav-link-btn ${isActive(item.route) ? 'active' : ''}`}
-              style={{ justifyContent: 'flex-start', padding: '6px 0' }}
+              style={{ justifyContent: 'flex-start', padding: '7px 0' }}
               onClick={() => handleNav(item.route)}
             >
               {item.label}
             </button>
           ))}
-
-          <div className="ea-mobile-suggest-box">
-            <div className="ea-mega-col-title" style={{ marginBottom: '8px' }}>
-              New to This? Start Here
-            </div>
-            {BEGINNER_SUGGESTIONS.slice(0, 2).map((item) => (
-              <button
-                key={item.title}
-                type="button"
-                className="ea-mobile-suggest-link"
-                onClick={() => handleSuggestion(item)}
-              >
-                <strong>{item.title}</strong>
-                <span>{item.sub}</span>
-              </button>
-            ))}
-          </div>
 
           <a
             href="https://ecrio.com/"
