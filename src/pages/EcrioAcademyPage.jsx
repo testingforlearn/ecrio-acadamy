@@ -6,7 +6,7 @@ import CourseCatalog from '../components/CourseCatalog';
 import TrackDetailPage from '../components/TrackDetailPage';
 import PathwayDetailPage from '../components/PathwayDetailPage';
 import CourseDetailPage from '../components/CourseDetailPage';
-import { CapstonesPage, SegmentationPage } from '../components/LabsAndAudience';
+import { CapstonesPage, ProgramsAndFaqPage } from '../components/LabsAndAudience';
 import CommunityAndFooter from '../components/CommunityAndFooter';
 
 function parseHashRoute() {
@@ -17,7 +17,7 @@ function parseHashRoute() {
 }
 
 /**
- * Drop-in Ecrio Academy page component with multi-page hash routing.
+ * Drop-in Ecrio Academy page component with progressive drill-down routing.
  * Mount directly inside ecrio.com router at `/academy` or serve standalone.
  */
 export default function EcrioAcademyPage({ showChrome = true }) {
@@ -50,6 +50,13 @@ export default function EcrioAcademyPage({ showChrome = true }) {
     navigate('/courses');
   };
 
+  const handleFilterTrackCourses = (trackId) => {
+    setActiveTrack(trackId);
+    setActivePathway('All');
+    setActiveSegment('All');
+    navigate('/courses');
+  };
+
   const scrollToEnroll = () => {
     const el = document.getElementById('enroll');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -57,11 +64,22 @@ export default function EcrioAcademyPage({ showChrome = true }) {
 
   const renderPage = () => {
     if (route === '/tracks') {
-      return <TrackDetailPage onNavigate={navigate} />;
+      return (
+        <TrackDetailPage
+          onNavigate={navigate}
+          onFilterTrackCourses={handleFilterTrackCourses}
+        />
+      );
     }
     if (route.startsWith('/tracks/')) {
       const trackId = route.replace('/tracks/', '').trim();
-      return <TrackDetailPage trackId={trackId} onNavigate={navigate} />;
+      return (
+        <TrackDetailPage
+          trackId={trackId}
+          onNavigate={navigate}
+          onFilterTrackCourses={handleFilterTrackCourses}
+        />
+      );
     }
     if (route === '/pathways') {
       return <PathwayDetailPage onNavigate={navigate} />;
@@ -93,25 +111,15 @@ export default function EcrioAcademyPage({ showChrome = true }) {
     if (route === '/capstones') {
       return <CapstonesPage onNavigate={navigate} />;
     }
-    if (route === '/segmentation') {
-      return (
-        <SegmentationPage
-          onNavigate={navigate}
-          onSelectSegment={handleSelectSegment}
-          onOpenEnroll={scrollToEnroll}
-        />
-      );
+    if (route === '/programs' || route === '/segmentation') {
+      return <ProgramsAndFaqPage onNavigate={navigate} onOpenEnroll={scrollToEnroll} />;
     }
 
-    // Default: Simple, card-driven Home Page
+    // Default: Clean Home Page with Code Guide, 6 Simple Track Cards & One Clear 3-Levels Section
     return (
       <>
-        <HeroSection
-          onNavigate={navigate}
-          onSelectSegment={handleSelectSegment}
-          onOpenEnroll={scrollToEnroll}
-        />
-        <StatsAndTracks onNavigate={navigate} />
+        <HeroSection onNavigate={navigate} onOpenEnroll={scrollToEnroll} />
+        <StatsAndTracks onNavigate={navigate} onSelectSegment={handleSelectSegment} />
       </>
     );
   };
@@ -119,7 +127,12 @@ export default function EcrioAcademyPage({ showChrome = true }) {
   return (
     <div className="ecrio-academy-root">
       {showChrome && (
-        <Navbar currentPath={route} onNavigate={navigate} onOpenEnroll={scrollToEnroll} />
+        <Navbar
+          currentPath={route}
+          onNavigate={navigate}
+          onSelectSegment={handleSelectSegment}
+          onOpenEnroll={scrollToEnroll}
+        />
       )}
       <main>{renderPage()}</main>
       <CommunityAndFooter

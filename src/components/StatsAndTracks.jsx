@@ -1,42 +1,13 @@
-import { ArrowRight, Award, BookOpen, Compass, Layers } from 'lucide-react';
-import { ACADEMY_STATS, PATHWAYS, TRACKS } from '../data/academyData';
+import { ArrowRight, Info, Layers } from 'lucide-react';
+import { ACADEMY_STATS, CODE_GUIDE, SEGMENT_LEVELS, TRACKS, PATHWAYS } from '../data/academyData';
 
-const CURRICULUM_HUB_CARDS = [
-  {
-    route: '/pathways',
-    badge: '18 Pathways • P01–P18',
-    title: 'Interactive Pathway Sequencer',
-    desc: 'View prerequisite-aware course sequences from Foundation through Enrichment to Specialisation and Pathway Capstone.',
-    cta: 'Explore Pathways',
-    icon: Compass,
-  },
-  {
-    route: '/courses',
-    badge: '41 Courses • 131 Modules',
-    title: 'Modular Course Catalog',
-    desc: 'Browse and filter every F01–F09, E01–E13, and S01–S19 course with ordered modules, deliverables, and pathway links.',
-    cta: 'Browse Catalog',
-    icon: BookOpen,
-  },
-  {
-    route: '/capstones',
-    badge: '18 Capstone Systems',
-    title: 'Pathway Capstones',
-    desc: 'Inspect the end-to-end engineering capstones across all 6 tracks, from predictive maintenance to autonomous robotics.',
-    cta: 'View Capstones',
-    icon: Award,
-  },
-  {
-    route: '/segmentation',
-    badge: '3 Progression Stages',
-    title: 'Segmentation, Delivery & FAQ',
-    desc: 'Understand Foundation, Enrichment, and Specialisation levels, enterprise & academic delivery models, and FAQs.',
-    cta: 'View Details',
-    icon: Layers,
-  },
-];
+const SEGMENT_CLASS = {
+  Foundation: 'ea-seg-foundation',
+  Enrichment: 'ea-seg-enrichment',
+  Specialisation: 'ea-seg-specialisation',
+};
 
-export default function StatsAndTracks({ onNavigate }) {
+export default function StatsAndTracks({ onNavigate, onSelectSegment }) {
   return (
     <>
       <section className="ea-stats-section" aria-label="Curriculum Metrics">
@@ -51,23 +22,38 @@ export default function StatsAndTracks({ onNavigate }) {
         </div>
       </section>
 
+      <section className="ea-code-guide-strip" aria-label="Curriculum Code Reference">
+        <div className="ea-container ea-code-guide-inner">
+          <span className="ea-code-guide-label">
+            <Info size={15} /> Quick Code Guide:
+          </span>
+          <div className="ea-code-guide-items">
+            {CODE_GUIDE.map((item) => (
+              <span key={item.prefix} className="ea-code-guide-item">
+                <strong className="ea-mono">{item.prefix}</strong> = {item.label}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="tracks" className="ea-section">
         <div className="ea-container">
           <div className="ea-section-head">
             <div>
-              <span className="ea-section-tag">6 Engineering Tracks (T01 – T06)</span>
-              <h2>Choose a Track to Open Its Pathways &amp; Courses</h2>
+              <span className="ea-section-tag">Step 1: Choose an Engineering Track</span>
+              <h2>6 Simple Tracks to Start Your Learning Journey</h2>
               <p>
-                Keep exploration simple—select any track card below to open its dedicated page with
-                pathways, sequenced courses, and capstones.
+                Click any track card to view its pathways, then drill down into individual courses,
+                weekly study pace, and modules one level at a time.
               </p>
             </div>
             <button
               type="button"
               className="ea-btn ea-btn-outline-dark"
-              onClick={() => onNavigate('/tracks')}
+              onClick={() => onNavigate('/courses')}
             >
-              View All Tracks <ArrowRight size={16} />
+              Browse All 41 Courses <ArrowRight size={16} />
             </button>
           </div>
 
@@ -81,32 +67,20 @@ export default function StatsAndTracks({ onNavigate }) {
                   onClick={() => onNavigate(`/tracks/${track.id}`)}
                 >
                   <div className="ea-track-top">
-                    <span className="ea-track-badge ea-mono">{track.id}</span>
                     <span className="ea-track-sdk">
                       {pathwaysInTrack.length} Pathways • {track.courseCount} Courses
                     </span>
+                    <small className="ea-code-muted">Track {track.id}</small>
                   </div>
                   <h3>{track.name}</h3>
                   <p className="ea-track-sub" style={{ flex: 1 }}>
                     {track.subtitle}
                   </p>
 
-                  <div className="ea-segment-counts-row">
-                    <span className="ea-seg-pill ea-seg-foundation">
-                      Foundation: {track.segmentCounts.Foundation}
-                    </span>
-                    <span className="ea-seg-pill ea-seg-enrichment">
-                      Enrichment: {track.segmentCounts.Enrichment}
-                    </span>
-                    <span className="ea-seg-pill ea-seg-specialisation">
-                      Specialisation: {track.segmentCounts.Specialisation}
-                    </span>
-                  </div>
-
                   <div className="ea-track-meta">
                     <span className="ea-origin-label">{track.focus}</span>
                     <span className="ea-inline-link-btn ea-inline-link-primary">
-                      Open Track <ArrowRight size={15} />
+                      View Pathways <ArrowRight size={15} />
                     </span>
                   </div>
                 </article>
@@ -116,42 +90,68 @@ export default function StatsAndTracks({ onNavigate }) {
         </div>
       </section>
 
-      <section className="ea-section ea-section-light">
+      <section id="levels" className="ea-section ea-section-light">
         <div className="ea-container">
           <div className="ea-section-head">
             <div>
-              <span className="ea-section-tag">Explore Curriculum Sections</span>
-              <h2>Dedicated Views for Pathways, Courses, Capstones &amp; FAQ</h2>
+              <span className="ea-section-tag">How Every Pathway Progresses</span>
+              <h2>Three Learning Levels: Foundation, Enrichment &amp; Specialisation</h2>
               <p>
-                Open any section card below to view full interactive details on its own focused
-                page.
+                Every pathway is organised into three clear stages so students, trainers, and teams
+                always know where to begin and what comes next.
               </p>
             </div>
           </div>
 
-          <div className="ea-hub-grid">
-            {CURRICULUM_HUB_CARDS.map((card) => {
-              const Icon = card.icon;
-              return (
-                <article
-                  key={card.route}
-                  className="ea-hub-card ea-clickable-card"
-                  onClick={() => onNavigate(card.route)}
-                >
-                  <div className="ea-hub-card-top">
-                    <span className="ea-hub-icon">
-                      <Icon size={20} />
-                    </span>
-                    <span className="ea-course-cat">{card.badge}</span>
+          <div className="ea-testimonials-grid">
+            {SEGMENT_LEVELS.map((seg) => (
+              <article
+                key={seg.id}
+                className="ea-quote-card ea-clickable-card"
+                onClick={() => onSelectSegment(seg.id)}
+              >
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '10px',
+                      marginBottom: '14px',
+                    }}
+                  >
+                    <span className={`ea-seg-pill ${SEGMENT_CLASS[seg.id]}`}>{seg.stage}</span>
+                    <small className="ea-code-muted">{seg.codeRange}</small>
                   </div>
-                  <h3>{card.title}</h3>
-                  <p>{card.desc}</p>
-                  <span className="ea-inline-link-btn ea-inline-link-primary">
-                    {card.cta} <ArrowRight size={15} />
-                  </span>
-                </article>
-              );
-            })}
+                  <h3 style={{ fontSize: '1.22rem', marginBottom: '8px' }}>{seg.level}</h3>
+                  <p className="ea-quote-text" style={{ marginBottom: '12px' }}>
+                    {seg.summary}
+                  </p>
+                </div>
+
+                <div className="ea-quote-author">
+                  <strong>Typical Project Deliverables</strong>
+                  <span>{seg.deliverables}</span>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '8px',
+                      marginTop: '12px',
+                    }}
+                  >
+                    <span className="ea-quote-vertical" style={{ marginTop: 0 }}>
+                      <Layers size={12} style={{ verticalAlign: 'middle', marginRight: '5px' }} />
+                      {seg.courseCount} Courses
+                    </span>
+                    <span className="ea-inline-link-btn ea-inline-link-primary">
+                      Browse {seg.id} <ArrowRight size={14} />
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

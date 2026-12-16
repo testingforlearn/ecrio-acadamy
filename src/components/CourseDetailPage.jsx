@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, GitBranch, Layers } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, GitBranch, Layers } from 'lucide-react';
 import { COURSES } from '../data/academyData';
 
 const SEGMENT_CLASS = {
@@ -42,20 +42,21 @@ export default function CourseDetailPage({ courseId, onNavigate }) {
               <button type="button" className="ea-crumb-link" onClick={() => onNavigate('/courses')}>
                 Courses
               </button>{' '}
-              / {course.id}
+              / {course.title} <small className="ea-code-muted-dark">(Course {course.id})</small>
             </span>
           </div>
 
           <div className="ea-detail-hero-grid">
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '14px' }}>
-                <span className="ea-course-id ea-mono" style={{ background: '#df382c' }}>
-                  {course.id}
-                </span>
                 <span className={`ea-seg-pill ${SEGMENT_CLASS[course.segment]}`}>
                   {course.segment} • {course.levelLabel} Level
                 </span>
-                <span className="ea-sdk-chip">{course.origin}</span>
+                <span className="ea-sdk-chip">
+                  <Clock size={13} style={{ verticalAlign: 'middle', marginRight: '5px' }} />
+                  {course.duration}
+                </span>
+                <small className="ea-code-muted-dark">Course {course.id}</small>
               </div>
               <h1>{course.title}</h1>
               <p className="ea-hero-sub" style={{ marginBottom: 0 }}>
@@ -70,19 +71,16 @@ export default function CourseDetailPage({ courseId, onNavigate }) {
                   <strong>{course.modules.length}</strong>
                 </div>
                 <div>
+                  <span>Est. Pace</span>
+                  <strong>{course.estimatedWeeks} Wks</strong>
+                </div>
+                <div>
                   <span>Pathways</span>
                   <strong>{course.placements.length}</strong>
                 </div>
-                <div>
-                  <span>Tracks</span>
-                  <strong>{course.trackIds.length}</strong>
-                </div>
               </div>
               <div style={{ marginTop: '14px', fontSize: '0.84rem', color: '#cbd5e1' }}>
-                Included across tracks:{' '}
-                <strong className="ea-mono" style={{ color: '#ff6b5b' }}>
-                  {course.trackIds.join(', ')}
-                </strong>
+                Estimated schedule: <strong style={{ color: '#f8fafc' }}>{course.duration}</strong>
               </div>
             </div>
           </div>
@@ -93,20 +91,32 @@ export default function CourseDetailPage({ courseId, onNavigate }) {
         <div className="ea-container">
           <div className="ea-course-detail-layout">
             <div className="ea-detail-panel-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
                 <BookOpen size={18} color="#df382c" />
                 <h2 style={{ fontSize: '1.35rem' }}>
                   Ordered Modules ({course.modules.length})
                 </h2>
               </div>
               <p style={{ color: '#475569', fontSize: '0.92rem', margin: '0 0 16px' }}>
-                Complete these modules in sequence to deliver: <strong>{course.project}</strong>
+                Estimated time: <strong>{course.duration}</strong> • Deliverable:{' '}
+                <strong>{course.project}</strong>
               </p>
               <ul className="ea-syllabus-list">
-                {course.modules.map((mod, index) => (
-                  <li key={mod} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span className="ea-seq-badge ea-mono">0{index + 1}</span>
-                    <span>{mod}</span>
+                {course.moduleItems.map((mod, index) => (
+                  <li
+                    key={mod.raw}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '10px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <span className="ea-seq-badge ea-mono">{index + 1}</span>
+                      <strong>{mod.title}</strong>
+                    </div>
+                    {mod.code && <small className="ea-code-muted">Module {mod.code}</small>}
                   </li>
                 ))}
               </ul>
@@ -132,7 +142,7 @@ export default function CourseDetailPage({ courseId, onNavigate }) {
                     <div>
                       <strong>Course Syllabus Requested!</strong>
                       <div style={{ fontSize: '0.86rem' }}>
-                        Module pack for {course.id} ({course.title}) queued for {email}.
+                        Module pack for {course.title} (Course {course.id}) queued for {email}.
                       </div>
                     </div>
                   </div>
@@ -154,7 +164,7 @@ export default function CourseDetailPage({ courseId, onNavigate }) {
             </div>
 
             <div className="ea-detail-panel-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
                 <GitBranch size={18} color="#df382c" />
                 <h2 style={{ fontSize: '1.35rem' }}>
                   Included in {course.placements.length}{' '}
@@ -162,7 +172,7 @@ export default function CourseDetailPage({ courseId, onNavigate }) {
                 </h2>
               </div>
               <p style={{ color: '#475569', fontSize: '0.92rem', margin: '0 0 16px' }}>
-                Click any pathway below to view where {course.id} fits in its sequence and capstone.
+                Click any pathway below to see where {course.title} fits in its sequence.
               </p>
 
               <div className="ea-modal-pathways">
@@ -174,12 +184,10 @@ export default function CourseDetailPage({ courseId, onNavigate }) {
                     onClick={() => onNavigate(`/pathways/${pl.pathwayId}`)}
                   >
                     <div>
-                      <span className="ea-mono" style={{ fontWeight: 700, color: '#df382c' }}>
-                        {pl.pathwayId}
-                      </span>{' '}
-                      <strong>{pl.pathwayName}</strong>
+                      <strong>{pl.pathwayName}</strong>{' '}
+                      <small className="ea-code-muted">Pathway {pl.pathwayId}</small>
                       <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '2px' }}>
-                        {pl.trackId} • {pl.trackName}
+                        {pl.trackName} <small>(Track {pl.trackId})</small>
                       </div>
                       <div style={{ fontSize: '0.78rem', color: '#334155', marginTop: '2px' }}>
                         <Layers size={12} style={{ verticalAlign: 'middle', marginRight: '4px' }} />
@@ -187,7 +195,7 @@ export default function CourseDetailPage({ courseId, onNavigate }) {
                       </div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-                      <span className="ea-seq-badge">Seq {pl.seq}</span>
+                      <span className="ea-seq-badge">Step {pl.seq}</span>
                       <ArrowRight size={15} color="#df382c" />
                     </div>
                   </button>

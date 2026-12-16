@@ -6,7 +6,7 @@ export default function CommunityAndFooter({ showFooter = true, onNavigate, onSe
   const [formState, setFormState] = useState({
     name: '',
     email: '',
-    track: 'T01: Artificial Intelligence & Machine Learning',
+    track: 'Artificial Intelligence & Machine Learning (Track T01)',
   });
   const [submitted, setSubmitted] = useState(false);
 
@@ -67,8 +67,8 @@ export default function CommunityAndFooter({ showFooter = true, onNavigate, onSe
                     aria-label="Preferred Track"
                   >
                     {TRACKS.map((track) => (
-                      <option key={track.id} value={`${track.id}: ${track.name}`}>
-                        {track.id}: {track.name}
+                      <option key={track.id} value={`${track.name} (Track ${track.id})`}>
+                        {track.name} (Track {track.id})
                       </option>
                     ))}
                     <option value="Full Curriculum (All 6 Tracks & 18 Pathways)">
@@ -116,7 +116,7 @@ export default function CommunityAndFooter({ showFooter = true, onNavigate, onSe
                         className="ea-footer-link-btn"
                         onClick={() => onNavigate(`/tracks/${t.id}`)}
                       >
-                        {t.id} {t.name}
+                        {t.name} <small className="ea-code-muted">({t.id})</small>
                       </button>
                     </li>
                   ))}
@@ -133,7 +133,7 @@ export default function CommunityAndFooter({ showFooter = true, onNavigate, onSe
                         className="ea-footer-link-btn"
                         onClick={() => onNavigate(`/tracks/${t.id}`)}
                       >
-                        {t.id} {t.name}
+                        {t.name} <small className="ea-code-muted">({t.id})</small>
                       </button>
                     </li>
                   ))}

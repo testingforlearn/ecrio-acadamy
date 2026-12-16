@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, GitBranch, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Clock, GitBranch, Search } from 'lucide-react';
 import { COURSES, PATHWAYS, TRACKS } from '../data/academyData';
 
 const SEGMENTS = [
-  { id: 'All', label: 'All Segments (41)' },
+  { id: 'All', label: 'All Levels (41)' },
   { id: 'Foundation', label: 'Foundation • Foundational (9)' },
   { id: 'Enrichment', label: 'Enrichment • Intermediate (13)' },
   { id: 'Specialisation', label: 'Specialisation • Advanced (19)' },
@@ -80,11 +80,11 @@ export default function CourseCatalog({
 
         <div className="ea-section-head">
           <div>
-            <span className="ea-section-tag">Full Course Catalog (F01 – S19)</span>
-            <h1>41 Modular Courses Across Foundation, Enrichment &amp; Specialisation</h1>
+            <span className="ea-section-tag">Full Course Catalog</span>
+            <h1>41 Modular Courses with Weekly Time Estimates</h1>
             <p>
-              Filter by Track, Pathway, or Segment level. Click any course card to open its
-              dedicated page with ordered modules, deliverables, and pathway links.
+              Filter by Track, Pathway, or Learning Level. Click any course card to open its
+              dedicated page with ordered modules and study schedule.
             </p>
           </div>
         </div>
@@ -109,13 +109,13 @@ export default function CourseCatalog({
                 className={`ea-tab-btn ${activeTrack === track.id ? 'active' : ''}`}
                 onClick={() => onTrackChange(track.id)}
               >
-                <span className="ea-mono">{track.id}</span> {track.name}
+                {track.name} <small className="ea-mono">({track.id})</small>
               </button>
             ))}
           </div>
 
           <div className="ea-filter-row">
-            <div className="ea-tabs" role="tablist" aria-label="Filter by Segment">
+            <div className="ea-tabs" role="tablist" aria-label="Filter by Level">
               {SEGMENTS.map((seg) => (
                 <button
                   key={seg.id}
@@ -135,7 +135,7 @@ export default function CourseCatalog({
                 <Search size={16} />
                 <input
                   type="search"
-                  placeholder="Search F01, OpenVINO, MCP, ROS 2..."
+                  placeholder="Search Python, OpenVINO, MCP, ROS 2..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   aria-label="Search courses and modules"
@@ -151,7 +151,7 @@ export default function CourseCatalog({
                 <option value="All">All Pathways ({availablePathways.length})</option>
                 {availablePathways.map((pw) => (
                   <option key={pw.id} value={pw.id}>
-                    {pw.id}: {pw.name}
+                    {pw.name} (Pathway {pw.id})
                   </option>
                 ))}
               </select>
@@ -166,7 +166,7 @@ export default function CourseCatalog({
             {activePathway !== 'All' && (
               <>
                 {' '}
-                in sequence order for <strong className="ea-mono">{activePathway}</strong>
+                in sequence order for <strong className="ea-mono">Pathway {activePathway}</strong>
               </>
             )}
           </span>
@@ -201,7 +201,7 @@ export default function CourseCatalog({
           >
             <h3 style={{ marginBottom: '8px' }}>No matching courses found</h3>
             <p style={{ color: '#475569', marginBottom: '16px' }}>
-              Try clearing your search query or switching back to All Tracks and All Segments.
+              Try clearing your search query or switching back to All Tracks and All Levels.
             </p>
             <button
               type="button"
@@ -225,28 +225,32 @@ export default function CourseCatalog({
                 onClick={() => onNavigate(`/courses/${course.id}`)}
               >
                 <div className="ea-course-top">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span className="ea-course-id ea-mono">{course.id}</span>
-                    {course.activeSeq && (
-                      <span className="ea-seq-badge">Seq {course.activeSeq}</span>
-                    )}
-                  </div>
                   <span className={`ea-seg-pill ${SEGMENT_CLASS[course.segment]}`}>
                     {course.segment} • {course.levelLabel}
                   </span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    {course.activeSeq && (
+                      <span className="ea-seq-badge">Step {course.activeSeq}</span>
+                    )}
+                    <small className="ea-code-muted">Course {course.id}</small>
+                  </div>
                 </div>
 
                 <h3>{course.title}</h3>
                 <p className="ea-course-summary">{course.project}</p>
 
+                <div className="ea-course-duration">
+                  <Clock size={14} /> <span>{course.duration}</span>
+                </div>
+
                 <div className="ea-tag-row">
-                  {course.modules.slice(0, 3).map((mod) => (
-                    <span key={mod} className="ea-tag-chip">
-                      {mod}
+                  {course.moduleItems.slice(0, 3).map((mod) => (
+                    <span key={mod.raw} className="ea-tag-chip">
+                      {mod.title} <small>({mod.code})</small>
                     </span>
                   ))}
-                  {course.modules.length > 3 && (
-                    <span className="ea-tag-chip">+{course.modules.length - 3} more</span>
+                  {course.moduleItems.length > 3 && (
+                    <span className="ea-tag-chip">+{course.moduleItems.length - 3} more</span>
                   )}
                 </div>
 
@@ -262,9 +266,9 @@ export default function CourseCatalog({
                 </div>
 
                 <div className="ea-course-actions">
-                  <span className="ea-origin-label">{course.trackIds.join(' · ')}</span>
+                  <span className="ea-origin-label">Tracks: {course.trackIds.join(', ')}</span>
                   <span className="ea-inline-link-btn ea-inline-link-primary">
-                    Open Course <ArrowRight size={15} />
+                    View Modules <ArrowRight size={15} />
                   </span>
                 </div>
               </article>

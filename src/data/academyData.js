@@ -1,5 +1,14 @@
 // Auto-generated from the official TRACK -> PATHWAY -> COURSE -> MODULE curriculum sheet.
 
+export const CODE_GUIDE = [
+  { prefix: 'T', label: 'Track (Subject Area)' },
+  { prefix: 'P', label: 'Pathway (Guided Sequence)' },
+  { prefix: 'F', label: 'Foundation Course' },
+  { prefix: 'E', label: 'Enrichment Course' },
+  { prefix: 'S', label: 'Specialisation Course' },
+  { prefix: 'M', label: 'Module (Learning Unit)' },
+];
+
 export const ECOSYSTEM_PARTNERS = [
   { name: 'Intel OpenVINO', tag: 'Edge Inference & Optimisation' },
   { name: 'Qualcomm AI Runtime', tag: 'On-Device NPU Stack' },
@@ -9,11 +18,67 @@ export const ECOSYSTEM_PARTNERS = [
   { name: 'MCP & Unity XR', tag: 'AI Tooling & Spatial UI' },
 ];
 
+export const MEGA_MENU_GOALS = [
+  {
+    title: 'Build Applied ML & GenAI Agents',
+    sub: 'Machine learning, computer vision & MCP tools',
+    route: '/tracks/T01',
+  },
+  {
+    title: 'Deploy High-Performance Edge AI',
+    sub: 'Intel OpenVINO, Qualcomm NPU, MAX, Mojo & ZEDEDA',
+    route: '/tracks/T02',
+  },
+  {
+    title: 'Engineer Industrial IoT & Embedded',
+    sub: 'Microcontrollers, MQTT/Modbus & edge anomaly AI',
+    route: '/tracks/T03',
+  },
+  {
+    title: 'Develop Autonomous ROS 2 Robotics',
+    sub: 'ROS 2 integration, navigation & sensor fusion',
+    route: '/tracks/T04',
+  },
+  {
+    title: 'Create Spatial XR & Smart HMIs',
+    sub: 'Unity XR, AR guidance & intelligent assistants',
+    route: '/tracks/T05',
+  },
+  {
+    title: 'Ship Backend & Connected Worker Apps',
+    sub: 'Production APIs, Android & iota-dm field apps',
+    route: '/tracks/T06',
+  },
+];
+
+export const BEGINNER_SUGGESTIONS = [
+  {
+    title: 'Start with Python Programming Fundamentals',
+    sub: 'Recommended first course (Course F01 • About 2 weeks, 1–2 hours a day)',
+    route: '/courses/F01',
+  },
+  {
+    title: 'Browse All Foundation Courses (9)',
+    sub: 'Shared prerequisites in Python, Linux, Math, Networking & Git',
+    segment: 'Foundation',
+  },
+  {
+    title: 'View Pathway Capstones (18)',
+    sub: 'See the real-world systems you will build by the end',
+    route: '/capstones',
+  },
+  {
+    title: 'How the 3 Learning Levels Work',
+    sub: 'Foundation → Enrichment → Specialisation explained simply',
+    scrollTo: 'levels',
+  },
+];
+
 export const ACADEMY_STATS = [
   { value: '6', label: 'Engineering Tracks', detail: 'AI/ML, Edge HPC, IIoT, Robotics, XR & Software' },
-  { value: '18', label: 'Specialised Pathways', detail: 'Prerequisite-aware sequences with capstones' },
-  { value: '41', label: 'Modular Courses', detail: '9 Foundation • 13 Enrichment • 19 Specialisation' },
-  { value: '131', label: 'Ordered Modules', detail: 'Hands-on deliverables & real-world projects' },
+  { value: '18', label: 'Guided Pathways', detail: 'Step-by-step sequences ending in capstones' },
+  { value: '41', label: 'Modular Courses', detail: 'Across Foundation, Enrichment & Specialisation' },
+  { value: '131', label: 'Ordered Modules', detail: 'Hands-on deliverables with estimated weekly pace' },
 ];
 
 export const SEGMENT_LEVELS = [
@@ -21,7 +86,7 @@ export const SEGMENT_LEVELS = [
     id: 'Foundation',
     stage: 'Stage 01 • Foundation',
     level: 'Foundational Level',
-    codeRange: 'F01 – F09',
+    codeRange: 'Courses F01 – F09',
     courseCount: 9,
     summary:
       'Builds prerequisite fluency in Python, data processing, mathematics for AI, Linux, networking, software engineering, edge computing, and embedded systems.',
@@ -31,7 +96,7 @@ export const SEGMENT_LEVELS = [
     id: 'Enrichment',
     stage: 'Stage 02 • Enrichment',
     level: 'Intermediate Level',
-    codeRange: 'E01 – E13',
+    codeRange: 'Courses E01 – E13',
     courseCount: 13,
     summary:
       'Bridges core theory to applied domain engineering across deep learning, computer vision, NLP & GenAI, containers, IIoT protocols, ROS 2, XR, and Android.',
@@ -41,7 +106,7 @@ export const SEGMENT_LEVELS = [
     id: 'Specialisation',
     stage: 'Stage 03 • Specialisation',
     level: 'Advanced Level',
-    codeRange: 'S01 – S19',
+    codeRange: 'Courses S01 – S19',
     courseCount: 19,
     summary:
       'Delivers production-ready engineering mastery across OpenVINO, Qualcomm AI Runtime, MAX/Mojo, ZEDEDA, MCP, autonomous robotics, spatial HMI, and connected worker apps.',
@@ -162,6 +227,8 @@ export const PATHWAYS = [
     "trackName": "Artificial Intelligence & Machine Learning",
     "capstone": "Predictive maintenance model",
     "courseCount": 7,
+    "estimatedWeeks": 21,
+    "duration": "About 21 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 5,
       "Enrichment": 1,
@@ -178,8 +245,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -190,8 +271,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -204,8 +294,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -219,8 +328,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -233,8 +366,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -248,8 +400,32 @@ export const PATHWAYS = [
           "M03 Responsible AI",
           "M04 Mini Project"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Evaluation & Model Selection",
+            "raw": "M01 Evaluation & Model Selection"
+          },
+          {
+            "code": "M02",
+            "title": "Reinforcement Learning Basics",
+            "raw": "M02 Reinforcement Learning Basics"
+          },
+          {
+            "code": "M03",
+            "title": "Responsible AI",
+            "raw": "M03 Responsible AI"
+          },
+          {
+            "code": "M04",
+            "title": "Mini Project",
+            "raw": "M04 Mini Project"
+          }
+        ],
         "project": "Evaluated ML model with responsible AI report.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -263,8 +439,32 @@ export const PATHWAYS = [
           "M03 Forecasting and evaluation",
           "M04 Alert integration"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Time-series preparation and baselines",
+            "raw": "M01 Time-series preparation and baselines"
+          },
+          {
+            "code": "M02",
+            "title": "Unsupervised anomaly detection",
+            "raw": "M02 Unsupervised anomaly detection"
+          },
+          {
+            "code": "M03",
+            "title": "Forecasting and evaluation",
+            "raw": "M03 Forecasting and evaluation"
+          },
+          {
+            "code": "M04",
+            "title": "Alert integration",
+            "raw": "M04 Alert integration"
+          }
+        ],
         "project": "Time-series anomaly detector with evaluation.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -275,6 +475,8 @@ export const PATHWAYS = [
     "trackName": "Artificial Intelligence & Machine Learning",
     "capstone": "PPE or object detection video system",
     "courseCount": 12,
+    "estimatedWeeks": 35,
+    "duration": "About 35 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 7,
       "Enrichment": 4,
@@ -291,8 +493,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -303,8 +519,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -317,8 +542,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -332,8 +576,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -346,8 +614,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -360,8 +647,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -374,8 +680,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -388,8 +713,27 @@ export const PATHWAYS = [
           "M02 Frameworks & Model Export",
           "M03 Generative Models"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Neural Networks & PyTorch",
+            "raw": "M01 Neural Networks & PyTorch"
+          },
+          {
+            "code": "M02",
+            "title": "Frameworks & Model Export",
+            "raw": "M02 Frameworks & Model Export"
+          },
+          {
+            "code": "M03",
+            "title": "Generative Models",
+            "raw": "M03 Generative Models"
+          }
+        ],
         "project": "Train a neural network and export a model.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -400,8 +744,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Computer Vision"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Computer Vision",
+            "raw": "M01 Computer Vision"
+          }
+        ],
         "project": "Train and evaluate a PPE detector.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 10,
@@ -415,8 +768,32 @@ export const PATHWAYS = [
           "M03 Discovery & Management",
           "M04 Media & Streaming"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "ONVIF & Python Setup",
+            "raw": "M01 ONVIF & Python Setup"
+          },
+          {
+            "code": "M02",
+            "title": "Understanding ONVIF",
+            "raw": "M02 Understanding ONVIF"
+          },
+          {
+            "code": "M03",
+            "title": "Discovery & Management",
+            "raw": "M03 Discovery & Management"
+          },
+          {
+            "code": "M04",
+            "title": "Media & Streaming",
+            "raw": "M04 Media & Streaming"
+          }
+        ],
         "project": "Camera discovery and live-stream viewer.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 11,
@@ -429,8 +806,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 12,
@@ -443,8 +839,27 @@ export const PATHWAYS = [
           "M02 Detection, tracking and event logic",
           "M03 Performance and reliability testing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Video ingest and preprocessing",
+            "raw": "M01 Video ingest and preprocessing"
+          },
+          {
+            "code": "M02",
+            "title": "Detection, tracking and event logic",
+            "raw": "M02 Detection, tracking and event logic"
+          },
+          {
+            "code": "M03",
+            "title": "Performance and reliability testing",
+            "raw": "M03 Performance and reliability testing"
+          }
+        ],
         "project": "Real-time video analytics pipeline with latency and accuracy report.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -455,6 +870,8 @@ export const PATHWAYS = [
     "trackName": "Artificial Intelligence & Machine Learning",
     "capstone": "Document-grounded tool-enabled assistant",
     "courseCount": 12,
+    "estimatedWeeks": 35,
+    "duration": "About 35 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 7,
       "Enrichment": 4,
@@ -471,8 +888,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -483,8 +914,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -497,8 +937,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -512,8 +971,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -526,8 +1009,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -540,8 +1042,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -554,8 +1075,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -568,8 +1108,27 @@ export const PATHWAYS = [
           "M02 Frameworks & Model Export",
           "M03 Generative Models"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Neural Networks & PyTorch",
+            "raw": "M01 Neural Networks & PyTorch"
+          },
+          {
+            "code": "M02",
+            "title": "Frameworks & Model Export",
+            "raw": "M02 Frameworks & Model Export"
+          },
+          {
+            "code": "M03",
+            "title": "Generative Models",
+            "raw": "M03 Generative Models"
+          }
+        ],
         "project": "Train a neural network and export a model.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -582,8 +1141,27 @@ export const PATHWAYS = [
           "M02 LLM API Integration",
           "M03 RAG & AI Agents"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "NLP & Transformers",
+            "raw": "M01 NLP & Transformers"
+          },
+          {
+            "code": "M02",
+            "title": "LLM API Integration",
+            "raw": "M02 LLM API Integration"
+          },
+          {
+            "code": "M03",
+            "title": "RAG & AI Agents",
+            "raw": "M03 RAG & AI Agents"
+          }
+        ],
         "project": "Build a document assistant with retrieval and evaluation.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 10,
@@ -595,8 +1173,22 @@ export const PATHWAYS = [
           "M01 Web Applications",
           "M02 IoT Messaging with MQTT"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Web Applications",
+            "raw": "M01 Web Applications"
+          },
+          {
+            "code": "M02",
+            "title": "IoT Messaging with MQTT",
+            "raw": "M02 IoT Messaging with MQTT"
+          }
+        ],
         "project": "REST service and secured MQTT messaging.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 11,
@@ -609,8 +1201,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 12,
@@ -626,8 +1237,42 @@ export const PATHWAYS = [
           "M05 External APIs",
           "M06 Final Project & Deployment"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Introduction & Setup",
+            "raw": "M01 Introduction & Setup"
+          },
+          {
+            "code": "M02",
+            "title": "Server Fundamentals",
+            "raw": "M02 Server Fundamentals"
+          },
+          {
+            "code": "M03",
+            "title": "Resources, Prompts & Clients",
+            "raw": "M03 Resources, Prompts & Clients"
+          },
+          {
+            "code": "M04",
+            "title": "Transports & Authorisation",
+            "raw": "M04 Transports & Authorisation"
+          },
+          {
+            "code": "M05",
+            "title": "External APIs",
+            "raw": "M05 External APIs"
+          },
+          {
+            "code": "M06",
+            "title": "Final Project & Deployment",
+            "raw": "M06 Final Project & Deployment"
+          }
+        ],
         "project": "Secure MCP tool server and client integration.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 5,
+        "duration": "About 5 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -638,6 +1283,8 @@ export const PATHWAYS = [
     "trackName": "Edge AI & High-Performance Computing",
     "capstone": "Optimised Intel inference pipeline",
     "courseCount": 13,
+    "estimatedWeeks": 40,
+    "duration": "About 40 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 8,
       "Enrichment": 2,
@@ -655,8 +1302,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -669,8 +1335,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -682,8 +1367,22 @@ export const PATHWAYS = [
           "M01 Foundations & Edge AI",
           "M02 Edge Computing & Hardware"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Foundations & Edge AI",
+            "raw": "M01 Foundations & Edge AI"
+          },
+          {
+            "code": "M02",
+            "title": "Edge Computing & Hardware",
+            "raw": "M02 Edge Computing & Hardware"
+          }
+        ],
         "project": "Compare compute platforms for a given workload.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -695,8 +1394,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -707,8 +1420,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -721,8 +1443,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -736,8 +1477,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -750,8 +1515,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -764,8 +1548,27 @@ export const PATHWAYS = [
           "M02 Frameworks & Model Export",
           "M03 Generative Models"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Neural Networks & PyTorch",
+            "raw": "M01 Neural Networks & PyTorch"
+          },
+          {
+            "code": "M02",
+            "title": "Frameworks & Model Export",
+            "raw": "M02 Frameworks & Model Export"
+          },
+          {
+            "code": "M03",
+            "title": "Generative Models",
+            "raw": "M03 Generative Models"
+          }
+        ],
         "project": "Train a neural network and export a model.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 10,
@@ -778,8 +1581,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 11,
@@ -796,8 +1618,47 @@ export const PATHWAYS = [
           "M06 Edge AI & Computer Vision",
           "M07 Industrial Edge AI Integration"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Hardware & Optimisation",
+            "raw": "M01 Hardware & Optimisation"
+          },
+          {
+            "code": "M02",
+            "title": "Edge AI Deployment",
+            "raw": "M02 Edge AI Deployment"
+          },
+          {
+            "code": "M03",
+            "title": "Data Management",
+            "raw": "M03 Data Management"
+          },
+          {
+            "code": "M04",
+            "title": "Security & Privacy",
+            "raw": "M04 Security & Privacy"
+          },
+          {
+            "code": "M05",
+            "title": "Applications & Capstone",
+            "raw": "M05 Applications & Capstone"
+          },
+          {
+            "code": "M06",
+            "title": "Edge AI & Computer Vision",
+            "raw": "M06 Edge AI & Computer Vision"
+          },
+          {
+            "code": "M07",
+            "title": "Industrial Edge AI Integration",
+            "raw": "M07 Industrial Edge AI Integration"
+          }
+        ],
         "project": "Deploy and benchmark an edge AI pipeline.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 6,
+        "duration": "About 6 weeks, 1–2 hours a day"
       },
       {
         "seq": 12,
@@ -809,8 +1670,22 @@ export const PATHWAYS = [
           "M01 Introduction & Model Basics",
           "M02 Model Conversion (OVC) & Runtime"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Introduction & Model Basics",
+            "raw": "M01 Introduction & Model Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Model Conversion (OVC) & Runtime",
+            "raw": "M02 Model Conversion (OVC) & Runtime"
+          }
+        ],
         "project": "Convert and execute a model with OpenVINO.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 13,
@@ -824,8 +1699,32 @@ export const PATHWAYS = [
           "M03 Inference Optimisation",
           "M04 End-to-End Pipeline & GenAI"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Dynamic Shapes & Runtime Comparison",
+            "raw": "M01 Dynamic Shapes & Runtime Comparison"
+          },
+          {
+            "code": "M02",
+            "title": "Precision Optimisation",
+            "raw": "M02 Precision Optimisation"
+          },
+          {
+            "code": "M03",
+            "title": "Inference Optimisation",
+            "raw": "M03 Inference Optimisation"
+          },
+          {
+            "code": "M04",
+            "title": "End-to-End Pipeline & GenAI",
+            "raw": "M04 End-to-End Pipeline & GenAI"
+          }
+        ],
         "project": "Quantisation and throughput benchmark report.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -836,6 +1735,8 @@ export const PATHWAYS = [
     "trackName": "Edge AI & High-Performance Computing",
     "capstone": "On-device vision application",
     "courseCount": 12,
+    "estimatedWeeks": 38,
+    "duration": "About 38 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 8,
       "Enrichment": 2,
@@ -853,8 +1754,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -867,8 +1787,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -880,8 +1819,22 @@ export const PATHWAYS = [
           "M01 Foundations & Edge AI",
           "M02 Edge Computing & Hardware"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Foundations & Edge AI",
+            "raw": "M01 Foundations & Edge AI"
+          },
+          {
+            "code": "M02",
+            "title": "Edge Computing & Hardware",
+            "raw": "M02 Edge Computing & Hardware"
+          }
+        ],
         "project": "Compare compute platforms for a given workload.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -893,8 +1846,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -905,8 +1872,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -919,8 +1895,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -934,8 +1929,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -948,8 +1967,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -962,8 +2000,27 @@ export const PATHWAYS = [
           "M02 Frameworks & Model Export",
           "M03 Generative Models"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Neural Networks & PyTorch",
+            "raw": "M01 Neural Networks & PyTorch"
+          },
+          {
+            "code": "M02",
+            "title": "Frameworks & Model Export",
+            "raw": "M02 Frameworks & Model Export"
+          },
+          {
+            "code": "M03",
+            "title": "Generative Models",
+            "raw": "M03 Generative Models"
+          }
+        ],
         "project": "Train a neural network and export a model.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 10,
@@ -976,8 +2033,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 11,
@@ -994,8 +2070,47 @@ export const PATHWAYS = [
           "M06 Edge AI & Computer Vision",
           "M07 Industrial Edge AI Integration"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Hardware & Optimisation",
+            "raw": "M01 Hardware & Optimisation"
+          },
+          {
+            "code": "M02",
+            "title": "Edge AI Deployment",
+            "raw": "M02 Edge AI Deployment"
+          },
+          {
+            "code": "M03",
+            "title": "Data Management",
+            "raw": "M03 Data Management"
+          },
+          {
+            "code": "M04",
+            "title": "Security & Privacy",
+            "raw": "M04 Security & Privacy"
+          },
+          {
+            "code": "M05",
+            "title": "Applications & Capstone",
+            "raw": "M05 Applications & Capstone"
+          },
+          {
+            "code": "M06",
+            "title": "Edge AI & Computer Vision",
+            "raw": "M06 Edge AI & Computer Vision"
+          },
+          {
+            "code": "M07",
+            "title": "Industrial Edge AI Integration",
+            "raw": "M07 Industrial Edge AI Integration"
+          }
+        ],
         "project": "Deploy and benchmark an edge AI pipeline.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 6,
+        "duration": "About 6 weeks, 1–2 hours a day"
       },
       {
         "seq": 12,
@@ -1011,8 +2126,42 @@ export const PATHWAYS = [
           "M05 Profiling & Optimisation",
           "M06 Use Cases & Capstone"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Qualcomm AI Stack & Setup",
+            "raw": "M01 Qualcomm AI Stack & Setup"
+          },
+          {
+            "code": "M02",
+            "title": "Model Conversion",
+            "raw": "M02 Model Conversion"
+          },
+          {
+            "code": "M03",
+            "title": "Quantisation & Precision",
+            "raw": "M03 Quantisation & Precision"
+          },
+          {
+            "code": "M04",
+            "title": "On-Device Execution",
+            "raw": "M04 On-Device Execution"
+          },
+          {
+            "code": "M05",
+            "title": "Profiling & Optimisation",
+            "raw": "M05 Profiling & Optimisation"
+          },
+          {
+            "code": "M06",
+            "title": "Use Cases & Capstone",
+            "raw": "M06 Use Cases & Capstone"
+          }
+        ],
         "project": "Profile an on-device AI model across supported targets.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 5,
+        "duration": "About 5 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -1023,6 +2172,8 @@ export const PATHWAYS = [
     "trackName": "Edge AI & High-Performance Computing",
     "capstone": "Local inference service and benchmark",
     "courseCount": 12,
+    "estimatedWeeks": 34,
+    "duration": "About 34 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 7,
       "Enrichment": 3,
@@ -1039,8 +2190,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -1051,8 +2216,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -1065,8 +2239,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -1080,8 +2273,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -1094,8 +2311,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -1108,8 +2344,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -1122,8 +2377,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -1136,8 +2410,27 @@ export const PATHWAYS = [
           "M02 Frameworks & Model Export",
           "M03 Generative Models"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Neural Networks & PyTorch",
+            "raw": "M01 Neural Networks & PyTorch"
+          },
+          {
+            "code": "M02",
+            "title": "Frameworks & Model Export",
+            "raw": "M02 Frameworks & Model Export"
+          },
+          {
+            "code": "M03",
+            "title": "Generative Models",
+            "raw": "M03 Generative Models"
+          }
+        ],
         "project": "Train a neural network and export a model.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -1149,8 +2442,22 @@ export const PATHWAYS = [
           "M01 Web Applications",
           "M02 IoT Messaging with MQTT"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Web Applications",
+            "raw": "M01 Web Applications"
+          },
+          {
+            "code": "M02",
+            "title": "IoT Messaging with MQTT",
+            "raw": "M02 IoT Messaging with MQTT"
+          }
+        ],
         "project": "REST service and secured MQTT messaging.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 10,
@@ -1163,8 +2470,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 11,
@@ -1177,8 +2503,27 @@ export const PATHWAYS = [
           "M02 Serving Models with MAX",
           "M03 Major Project"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Modular & MAX Fundamentals",
+            "raw": "M01 Modular & MAX Fundamentals"
+          },
+          {
+            "code": "M02",
+            "title": "Serving Models with MAX",
+            "raw": "M02 Serving Models with MAX"
+          },
+          {
+            "code": "M03",
+            "title": "Major Project",
+            "raw": "M03 Major Project"
+          }
+        ],
         "project": "Serve a model through an API; validate target support.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 12,
@@ -1190,8 +2535,22 @@ export const PATHWAYS = [
           "M01 Mojo 1.0 Fundamentals",
           "M02 Performance & Portability"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Mojo 1.0 Fundamentals",
+            "raw": "M01 Mojo 1.0 Fundamentals"
+          },
+          {
+            "code": "M02",
+            "title": "Performance & Portability",
+            "raw": "M02 Performance & Portability"
+          }
+        ],
         "project": "Benchmark Mojo against a Python baseline.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -1202,6 +2561,8 @@ export const PATHWAYS = [
     "trackName": "Edge AI & High-Performance Computing",
     "capstone": "Remote edge node fleet demo",
     "courseCount": 8,
+    "estimatedWeeks": 23,
+    "duration": "About 23 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 5,
       "Enrichment": 2,
@@ -1219,8 +2580,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -1233,8 +2613,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -1246,8 +2645,22 @@ export const PATHWAYS = [
           "M01 Foundations & Edge AI",
           "M02 Edge Computing & Hardware"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Foundations & Edge AI",
+            "raw": "M01 Foundations & Edge AI"
+          },
+          {
+            "code": "M02",
+            "title": "Edge Computing & Hardware",
+            "raw": "M02 Edge Computing & Hardware"
+          }
+        ],
         "project": "Compare compute platforms for a given workload.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -1259,8 +2672,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -1273,8 +2700,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -1287,8 +2733,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -1300,8 +2765,22 @@ export const PATHWAYS = [
           "M01 Web Applications",
           "M02 IoT Messaging with MQTT"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Web Applications",
+            "raw": "M01 Web Applications"
+          },
+          {
+            "code": "M02",
+            "title": "IoT Messaging with MQTT",
+            "raw": "M02 IoT Messaging with MQTT"
+          }
+        ],
         "project": "REST service and secured MQTT messaging.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -1317,8 +2796,42 @@ export const PATHWAYS = [
           "M05 AI Model at the Edge",
           "M06 End-to-End Mini Project"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Edge Nodes & Containers Recap",
+            "raw": "M01 Edge Nodes & Containers Recap"
+          },
+          {
+            "code": "M02",
+            "title": "Python Services & Compose",
+            "raw": "M02 Python Services & Compose"
+          },
+          {
+            "code": "M03",
+            "title": "ZEDEDA Platform & Onboarding",
+            "raw": "M03 ZEDEDA Platform & Onboarding"
+          },
+          {
+            "code": "M04",
+            "title": "Remote Deployment with ZEDEDA",
+            "raw": "M04 Remote Deployment with ZEDEDA"
+          },
+          {
+            "code": "M05",
+            "title": "AI Model at the Edge",
+            "raw": "M05 AI Model at the Edge"
+          },
+          {
+            "code": "M06",
+            "title": "End-to-End Mini Project",
+            "raw": "M06 End-to-End Mini Project"
+          }
+        ],
         "project": "Remote deployment and update demonstration; sandbox needed.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 5,
+        "duration": "About 5 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -1329,6 +2842,8 @@ export const PATHWAYS = [
     "trackName": "Industrial IoT & Embedded Systems",
     "capstone": "Connected automation controller",
     "courseCount": 4,
+    "estimatedWeeks": 13,
+    "duration": "About 13 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 2,
       "Enrichment": 1,
@@ -1346,8 +2861,27 @@ export const PATHWAYS = [
           "M02 Sensors & Automation",
           "M03 Communication Buses"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Arduino, Electronics & Timing",
+            "raw": "M01 Arduino, Electronics & Timing"
+          },
+          {
+            "code": "M02",
+            "title": "Sensors & Automation",
+            "raw": "M02 Sensors & Automation"
+          },
+          {
+            "code": "M03",
+            "title": "Communication Buses",
+            "raw": "M03 Communication Buses"
+          }
+        ],
         "project": "Sensor interface on a microcontroller; include low-voltage lab safety.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -1360,8 +2894,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -1374,8 +2927,27 @@ export const PATHWAYS = [
           "M02 IoT & Smart Systems",
           "M03 Final Project"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Robotics",
+            "raw": "M01 Robotics"
+          },
+          {
+            "code": "M02",
+            "title": "IoT & Smart Systems",
+            "raw": "M02 IoT & Smart Systems"
+          },
+          {
+            "code": "M03",
+            "title": "Final Project",
+            "raw": "M03 Final Project"
+          }
+        ],
         "project": "Build a connected low-voltage automation prototype.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -1388,8 +2960,27 @@ export const PATHWAYS = [
           "M02 Actuator control and fault handling",
           "M03 Connectivity and system testing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Real-time firmware and scheduling",
+            "raw": "M01 Real-time firmware and scheduling"
+          },
+          {
+            "code": "M02",
+            "title": "Actuator control and fault handling",
+            "raw": "M02 Actuator control and fault handling"
+          },
+          {
+            "code": "M03",
+            "title": "Connectivity and system testing",
+            "raw": "M03 Connectivity and system testing"
+          }
+        ],
         "project": "Reliable sensor-actuator system with fault handling.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -1400,6 +2991,8 @@ export const PATHWAYS = [
     "trackName": "Industrial IoT & Embedded Systems",
     "capstone": "Industrial telemetry and alarms",
     "courseCount": 10,
+    "estimatedWeeks": 27,
+    "duration": "About 27 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 5,
       "Enrichment": 4,
@@ -1417,8 +3010,27 @@ export const PATHWAYS = [
           "M02 Sensors & Automation",
           "M03 Communication Buses"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Arduino, Electronics & Timing",
+            "raw": "M01 Arduino, Electronics & Timing"
+          },
+          {
+            "code": "M02",
+            "title": "Sensors & Automation",
+            "raw": "M02 Sensors & Automation"
+          },
+          {
+            "code": "M03",
+            "title": "Communication Buses",
+            "raw": "M03 Communication Buses"
+          }
+        ],
         "project": "Sensor interface on a microcontroller; include low-voltage lab safety.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -1430,8 +3042,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -1444,8 +3070,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -1458,8 +3103,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -1472,8 +3136,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -1485,8 +3168,22 @@ export const PATHWAYS = [
           "M01 Industrial Sensors",
           "M02 Calibration & Selection"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Industrial Sensors",
+            "raw": "M01 Industrial Sensors"
+          },
+          {
+            "code": "M02",
+            "title": "Calibration & Selection",
+            "raw": "M02 Calibration & Selection"
+          }
+        ],
         "project": "Sensor selection and calibration study.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -1498,8 +3195,22 @@ export const PATHWAYS = [
           "M01 Web Applications",
           "M02 IoT Messaging with MQTT"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Web Applications",
+            "raw": "M01 Web Applications"
+          },
+          {
+            "code": "M02",
+            "title": "IoT Messaging with MQTT",
+            "raw": "M02 IoT Messaging with MQTT"
+          }
+        ],
         "project": "REST service and secured MQTT messaging.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -1511,8 +3222,22 @@ export const PATHWAYS = [
           "M01 Industrial Protocols",
           "M02 IIoT Data Flow & Visualisation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Industrial Protocols",
+            "raw": "M01 Industrial Protocols"
+          },
+          {
+            "code": "M02",
+            "title": "IIoT Data Flow & Visualisation",
+            "raw": "M02 IIoT Data Flow & Visualisation"
+          }
+        ],
         "project": "Modbus/MQTT telemetry dashboard.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -1525,8 +3250,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 10,
@@ -1539,8 +3283,27 @@ export const PATHWAYS = [
           "M02 Telemetry storage and alarms",
           "M03 Authentication, resilience and acceptance tests"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Gateway and protocol integration",
+            "raw": "M01 Gateway and protocol integration"
+          },
+          {
+            "code": "M02",
+            "title": "Telemetry storage and alarms",
+            "raw": "M02 Telemetry storage and alarms"
+          },
+          {
+            "code": "M03",
+            "title": "Authentication, resilience and acceptance tests",
+            "raw": "M03 Authentication, resilience and acceptance tests"
+          }
+        ],
         "project": "Integrated industrial telemetry with alarms and security.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -1551,6 +3314,8 @@ export const PATHWAYS = [
     "trackName": "Industrial IoT & Embedded Systems",
     "capstone": "Sensor anomaly detection at the edge",
     "courseCount": 18,
+    "estimatedWeeks": 54,
+    "duration": "About 54 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 9,
       "Enrichment": 6,
@@ -1568,8 +3333,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -1582,8 +3366,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -1595,8 +3398,22 @@ export const PATHWAYS = [
           "M01 Foundations & Edge AI",
           "M02 Edge Computing & Hardware"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Foundations & Edge AI",
+            "raw": "M01 Foundations & Edge AI"
+          },
+          {
+            "code": "M02",
+            "title": "Edge Computing & Hardware",
+            "raw": "M02 Edge Computing & Hardware"
+          }
+        ],
         "project": "Compare compute platforms for a given workload.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -1608,8 +3425,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -1620,8 +3451,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -1634,8 +3474,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -1649,8 +3508,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -1663,8 +3546,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -1677,8 +3579,27 @@ export const PATHWAYS = [
           "M02 Sensors & Automation",
           "M03 Communication Buses"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Arduino, Electronics & Timing",
+            "raw": "M01 Arduino, Electronics & Timing"
+          },
+          {
+            "code": "M02",
+            "title": "Sensors & Automation",
+            "raw": "M02 Sensors & Automation"
+          },
+          {
+            "code": "M03",
+            "title": "Communication Buses",
+            "raw": "M03 Communication Buses"
+          }
+        ],
         "project": "Sensor interface on a microcontroller; include low-voltage lab safety.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 10,
@@ -1691,8 +3612,27 @@ export const PATHWAYS = [
           "M02 Frameworks & Model Export",
           "M03 Generative Models"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Neural Networks & PyTorch",
+            "raw": "M01 Neural Networks & PyTorch"
+          },
+          {
+            "code": "M02",
+            "title": "Frameworks & Model Export",
+            "raw": "M02 Frameworks & Model Export"
+          },
+          {
+            "code": "M03",
+            "title": "Generative Models",
+            "raw": "M03 Generative Models"
+          }
+        ],
         "project": "Train a neural network and export a model.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 11,
@@ -1705,8 +3645,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 12,
@@ -1718,8 +3677,22 @@ export const PATHWAYS = [
           "M01 Industrial Sensors",
           "M02 Calibration & Selection"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Industrial Sensors",
+            "raw": "M01 Industrial Sensors"
+          },
+          {
+            "code": "M02",
+            "title": "Calibration & Selection",
+            "raw": "M02 Calibration & Selection"
+          }
+        ],
         "project": "Sensor selection and calibration study.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 13,
@@ -1731,8 +3704,22 @@ export const PATHWAYS = [
           "M01 Web Applications",
           "M02 IoT Messaging with MQTT"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Web Applications",
+            "raw": "M01 Web Applications"
+          },
+          {
+            "code": "M02",
+            "title": "IoT Messaging with MQTT",
+            "raw": "M02 IoT Messaging with MQTT"
+          }
+        ],
         "project": "REST service and secured MQTT messaging.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 14,
@@ -1744,8 +3731,22 @@ export const PATHWAYS = [
           "M01 Industrial Protocols",
           "M02 IIoT Data Flow & Visualisation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Industrial Protocols",
+            "raw": "M01 Industrial Protocols"
+          },
+          {
+            "code": "M02",
+            "title": "IIoT Data Flow & Visualisation",
+            "raw": "M02 IIoT Data Flow & Visualisation"
+          }
+        ],
         "project": "Modbus/MQTT telemetry dashboard.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 15,
@@ -1759,8 +3760,32 @@ export const PATHWAYS = [
           "M03 Responsible AI",
           "M04 Mini Project"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Evaluation & Model Selection",
+            "raw": "M01 Evaluation & Model Selection"
+          },
+          {
+            "code": "M02",
+            "title": "Reinforcement Learning Basics",
+            "raw": "M02 Reinforcement Learning Basics"
+          },
+          {
+            "code": "M03",
+            "title": "Responsible AI",
+            "raw": "M03 Responsible AI"
+          },
+          {
+            "code": "M04",
+            "title": "Mini Project",
+            "raw": "M04 Mini Project"
+          }
+        ],
         "project": "Evaluated ML model with responsible AI report.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 16,
@@ -1777,8 +3802,47 @@ export const PATHWAYS = [
           "M06 Edge AI & Computer Vision",
           "M07 Industrial Edge AI Integration"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Hardware & Optimisation",
+            "raw": "M01 Hardware & Optimisation"
+          },
+          {
+            "code": "M02",
+            "title": "Edge AI Deployment",
+            "raw": "M02 Edge AI Deployment"
+          },
+          {
+            "code": "M03",
+            "title": "Data Management",
+            "raw": "M03 Data Management"
+          },
+          {
+            "code": "M04",
+            "title": "Security & Privacy",
+            "raw": "M04 Security & Privacy"
+          },
+          {
+            "code": "M05",
+            "title": "Applications & Capstone",
+            "raw": "M05 Applications & Capstone"
+          },
+          {
+            "code": "M06",
+            "title": "Edge AI & Computer Vision",
+            "raw": "M06 Edge AI & Computer Vision"
+          },
+          {
+            "code": "M07",
+            "title": "Industrial Edge AI Integration",
+            "raw": "M07 Industrial Edge AI Integration"
+          }
+        ],
         "project": "Deploy and benchmark an edge AI pipeline.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 6,
+        "duration": "About 6 weeks, 1–2 hours a day"
       },
       {
         "seq": 17,
@@ -1791,8 +3855,27 @@ export const PATHWAYS = [
           "M02 Telemetry storage and alarms",
           "M03 Authentication, resilience and acceptance tests"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Gateway and protocol integration",
+            "raw": "M01 Gateway and protocol integration"
+          },
+          {
+            "code": "M02",
+            "title": "Telemetry storage and alarms",
+            "raw": "M02 Telemetry storage and alarms"
+          },
+          {
+            "code": "M03",
+            "title": "Authentication, resilience and acceptance tests",
+            "raw": "M03 Authentication, resilience and acceptance tests"
+          }
+        ],
         "project": "Integrated industrial telemetry with alarms and security.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 18,
@@ -1806,8 +3889,32 @@ export const PATHWAYS = [
           "M03 Forecasting and evaluation",
           "M04 Alert integration"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Time-series preparation and baselines",
+            "raw": "M01 Time-series preparation and baselines"
+          },
+          {
+            "code": "M02",
+            "title": "Unsupervised anomaly detection",
+            "raw": "M02 Unsupervised anomaly detection"
+          },
+          {
+            "code": "M03",
+            "title": "Forecasting and evaluation",
+            "raw": "M03 Forecasting and evaluation"
+          },
+          {
+            "code": "M04",
+            "title": "Alert integration",
+            "raw": "M04 Alert integration"
+          }
+        ],
         "project": "Time-series anomaly detector with evaluation.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -1818,6 +3925,8 @@ export const PATHWAYS = [
     "trackName": "Robotics & Physical AI",
     "capstone": "ROS 2 robot integration",
     "courseCount": 8,
+    "estimatedWeeks": 23,
+    "duration": "About 23 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 5,
       "Enrichment": 2,
@@ -1834,8 +3943,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -1848,8 +3971,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -1862,8 +4004,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -1876,8 +4037,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -1890,8 +4070,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -1902,8 +4101,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Physical AI, Sensors & ROS 2"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Physical AI, Sensors & ROS 2",
+            "raw": "M01 Physical AI, Sensors & ROS 2"
+          }
+        ],
         "project": "ROS 2 simulated robot with sensor topics.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -1916,8 +4124,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -1930,8 +4157,27 @@ export const PATHWAYS = [
           "M02 Lifecycle and diagnostics",
           "M03 Launch, testing and integration"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "ROS 2 packages, services and actions",
+            "raw": "M01 ROS 2 packages, services and actions"
+          },
+          {
+            "code": "M02",
+            "title": "Lifecycle and diagnostics",
+            "raw": "M02 Lifecycle and diagnostics"
+          },
+          {
+            "code": "M03",
+            "title": "Launch, testing and integration",
+            "raw": "M03 Launch, testing and integration"
+          }
+        ],
         "project": "ROS 2 package with lifecycle, diagnostics and integration tests.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -1942,6 +4188,8 @@ export const PATHWAYS = [
     "trackName": "Robotics & Physical AI",
     "capstone": "Autonomous navigation in simulation",
     "courseCount": 9,
+    "estimatedWeeks": 25,
+    "duration": "About 25 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 5,
       "Enrichment": 3,
@@ -1958,8 +4206,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -1972,8 +4234,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -1986,8 +4267,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -1998,8 +4298,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -2013,8 +4322,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -2025,8 +4358,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Physical AI, Sensors & ROS 2"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Physical AI, Sensors & ROS 2",
+            "raw": "M01 Physical AI, Sensors & ROS 2"
+          }
+        ],
         "project": "ROS 2 simulated robot with sensor topics.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -2039,8 +4381,27 @@ export const PATHWAYS = [
           "M02 Frameworks & Model Export",
           "M03 Generative Models"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Neural Networks & PyTorch",
+            "raw": "M01 Neural Networks & PyTorch"
+          },
+          {
+            "code": "M02",
+            "title": "Frameworks & Model Export",
+            "raw": "M02 Frameworks & Model Export"
+          },
+          {
+            "code": "M03",
+            "title": "Generative Models",
+            "raw": "M03 Generative Models"
+          }
+        ],
         "project": "Train a neural network and export a model.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -2051,8 +4412,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Computer Vision"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Computer Vision",
+            "raw": "M01 Computer Vision"
+          }
+        ],
         "project": "Train and evaluate a PPE detector.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -2067,8 +4437,37 @@ export const PATHWAYS = [
           "M04 Learning for Physical Systems",
           "M05 Integration & Final Project"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Perception",
+            "raw": "M01 Perception"
+          },
+          {
+            "code": "M02",
+            "title": "State Estimation",
+            "raw": "M02 State Estimation"
+          },
+          {
+            "code": "M03",
+            "title": "Planning & Control",
+            "raw": "M03 Planning & Control"
+          },
+          {
+            "code": "M04",
+            "title": "Learning for Physical Systems",
+            "raw": "M04 Learning for Physical Systems"
+          },
+          {
+            "code": "M05",
+            "title": "Integration & Final Project",
+            "raw": "M05 Integration & Final Project"
+          }
+        ],
         "project": "Simulated autonomous navigation with safety checks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 5,
+        "duration": "About 5 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -2079,6 +4478,8 @@ export const PATHWAYS = [
     "trackName": "Robotics & Physical AI",
     "capstone": "Sensor-fusion perception prototype",
     "courseCount": 9,
+    "estimatedWeeks": 24,
+    "duration": "About 24 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 5,
       "Enrichment": 3,
@@ -2095,8 +4496,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -2109,8 +4524,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -2123,8 +4557,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -2135,8 +4588,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -2150,8 +4612,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -2162,8 +4648,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Physical AI, Sensors & ROS 2"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Physical AI, Sensors & ROS 2",
+            "raw": "M01 Physical AI, Sensors & ROS 2"
+          }
+        ],
         "project": "ROS 2 simulated robot with sensor topics.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -2176,8 +4671,27 @@ export const PATHWAYS = [
           "M02 Frameworks & Model Export",
           "M03 Generative Models"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Neural Networks & PyTorch",
+            "raw": "M01 Neural Networks & PyTorch"
+          },
+          {
+            "code": "M02",
+            "title": "Frameworks & Model Export",
+            "raw": "M02 Frameworks & Model Export"
+          },
+          {
+            "code": "M03",
+            "title": "Generative Models",
+            "raw": "M03 Generative Models"
+          }
+        ],
         "project": "Train a neural network and export a model.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -2188,8 +4702,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Computer Vision"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Computer Vision",
+            "raw": "M01 Computer Vision"
+          }
+        ],
         "project": "Train and evaluate a PPE detector.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -2202,8 +4725,27 @@ export const PATHWAYS = [
           "M02 Sensor fusion and state estimation",
           "M03 Perception validation and error analysis"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Camera/depth calibration and coordinates",
+            "raw": "M01 Camera/depth calibration and coordinates"
+          },
+          {
+            "code": "M02",
+            "title": "Sensor fusion and state estimation",
+            "raw": "M02 Sensor fusion and state estimation"
+          },
+          {
+            "code": "M03",
+            "title": "Perception validation and error analysis",
+            "raw": "M03 Perception validation and error analysis"
+          }
+        ],
         "project": "Fuse simulated camera/depth and inertial data; measure error.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -2214,6 +4756,8 @@ export const PATHWAYS = [
     "trackName": "Extended Reality & Human–Machine Interfaces",
     "capstone": "Industrial AR guidance application",
     "courseCount": 4,
+    "estimatedWeeks": 12,
+    "duration": "About 12 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 2,
       "Enrichment": 1,
@@ -2230,8 +4774,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -2244,8 +4802,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -2258,8 +4835,27 @@ export const PATHWAYS = [
           "M02 Tracking & Interaction",
           "M03 Rendering & Performance"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "XR Foundations & Unity",
+            "raw": "M01 XR Foundations & Unity"
+          },
+          {
+            "code": "M02",
+            "title": "Tracking & Interaction",
+            "raw": "M02 Tracking & Interaction"
+          },
+          {
+            "code": "M03",
+            "title": "Rendering & Performance",
+            "raw": "M03 Rendering & Performance"
+          }
+        ],
         "project": "Interactive anchored AR scene.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -2272,8 +4868,27 @@ export const PATHWAYS = [
           "M02 Spatial UI & Use Cases",
           "M03 Development & Delivery"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Platform Tracking APIs & Passthrough",
+            "raw": "M01 Platform Tracking APIs & Passthrough"
+          },
+          {
+            "code": "M02",
+            "title": "Spatial UI & Use Cases",
+            "raw": "M02 Spatial UI & Use Cases"
+          },
+          {
+            "code": "M03",
+            "title": "Development & Delivery",
+            "raw": "M03 Development & Delivery"
+          }
+        ],
         "project": "Tested spatial interface with performance report.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -2284,6 +4899,8 @@ export const PATHWAYS = [
     "trackName": "Extended Reality & Human–Machine Interfaces",
     "capstone": "XR assistant with tool integration",
     "courseCount": 14,
+    "estimatedWeeks": 42,
+    "duration": "About 42 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 7,
       "Enrichment": 5,
@@ -2300,8 +4917,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -2314,8 +4945,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -2326,8 +4976,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -2340,8 +4999,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -2355,8 +5033,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -2369,8 +5071,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -2383,8 +5104,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -2397,8 +5137,27 @@ export const PATHWAYS = [
           "M02 Tracking & Interaction",
           "M03 Rendering & Performance"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "XR Foundations & Unity",
+            "raw": "M01 XR Foundations & Unity"
+          },
+          {
+            "code": "M02",
+            "title": "Tracking & Interaction",
+            "raw": "M02 Tracking & Interaction"
+          },
+          {
+            "code": "M03",
+            "title": "Rendering & Performance",
+            "raw": "M03 Rendering & Performance"
+          }
+        ],
         "project": "Interactive anchored AR scene.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -2411,8 +5170,27 @@ export const PATHWAYS = [
           "M02 Frameworks & Model Export",
           "M03 Generative Models"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Neural Networks & PyTorch",
+            "raw": "M01 Neural Networks & PyTorch"
+          },
+          {
+            "code": "M02",
+            "title": "Frameworks & Model Export",
+            "raw": "M02 Frameworks & Model Export"
+          },
+          {
+            "code": "M03",
+            "title": "Generative Models",
+            "raw": "M03 Generative Models"
+          }
+        ],
         "project": "Train a neural network and export a model.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 10,
@@ -2425,8 +5203,27 @@ export const PATHWAYS = [
           "M02 LLM API Integration",
           "M03 RAG & AI Agents"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "NLP & Transformers",
+            "raw": "M01 NLP & Transformers"
+          },
+          {
+            "code": "M02",
+            "title": "LLM API Integration",
+            "raw": "M02 LLM API Integration"
+          },
+          {
+            "code": "M03",
+            "title": "RAG & AI Agents",
+            "raw": "M03 RAG & AI Agents"
+          }
+        ],
         "project": "Build a document assistant with retrieval and evaluation.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 11,
@@ -2438,8 +5235,22 @@ export const PATHWAYS = [
           "M01 Web Applications",
           "M02 IoT Messaging with MQTT"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Web Applications",
+            "raw": "M01 Web Applications"
+          },
+          {
+            "code": "M02",
+            "title": "IoT Messaging with MQTT",
+            "raw": "M02 IoT Messaging with MQTT"
+          }
+        ],
         "project": "REST service and secured MQTT messaging.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 12,
@@ -2452,8 +5263,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 13,
@@ -2466,8 +5296,27 @@ export const PATHWAYS = [
           "M02 Spatial UI & Use Cases",
           "M03 Development & Delivery"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Platform Tracking APIs & Passthrough",
+            "raw": "M01 Platform Tracking APIs & Passthrough"
+          },
+          {
+            "code": "M02",
+            "title": "Spatial UI & Use Cases",
+            "raw": "M02 Spatial UI & Use Cases"
+          },
+          {
+            "code": "M03",
+            "title": "Development & Delivery",
+            "raw": "M03 Development & Delivery"
+          }
+        ],
         "project": "Tested spatial interface with performance report.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 14,
@@ -2483,8 +5332,42 @@ export const PATHWAYS = [
           "M05 External APIs",
           "M06 Final Project & Deployment"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Introduction & Setup",
+            "raw": "M01 Introduction & Setup"
+          },
+          {
+            "code": "M02",
+            "title": "Server Fundamentals",
+            "raw": "M02 Server Fundamentals"
+          },
+          {
+            "code": "M03",
+            "title": "Resources, Prompts & Clients",
+            "raw": "M03 Resources, Prompts & Clients"
+          },
+          {
+            "code": "M04",
+            "title": "Transports & Authorisation",
+            "raw": "M04 Transports & Authorisation"
+          },
+          {
+            "code": "M05",
+            "title": "External APIs",
+            "raw": "M05 External APIs"
+          },
+          {
+            "code": "M06",
+            "title": "Final Project & Deployment",
+            "raw": "M06 Final Project & Deployment"
+          }
+        ],
         "project": "Secure MCP tool server and client integration.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 5,
+        "duration": "About 5 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -2495,6 +5378,8 @@ export const PATHWAYS = [
     "trackName": "Software & Intelligent Application Engineering",
     "capstone": "AI-enabled backend service",
     "courseCount": 13,
+    "estimatedWeeks": 39,
+    "duration": "About 39 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 7,
       "Enrichment": 4,
@@ -2511,8 +5396,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -2525,8 +5424,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -2539,8 +5457,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -2553,8 +5490,27 @@ export const PATHWAYS = [
           "M02 Processes, permissions and services",
           "M03 System resources and troubleshooting"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Linux shell and filesystem",
+            "raw": "M01 Linux shell and filesystem"
+          },
+          {
+            "code": "M02",
+            "title": "Processes, permissions and services",
+            "raw": "M02 Processes, permissions and services"
+          },
+          {
+            "code": "M03",
+            "title": "System resources and troubleshooting",
+            "raw": "M03 System resources and troubleshooting"
+          }
+        ],
         "project": "Shell-based system health report; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -2565,8 +5521,17 @@ export const PATHWAYS = [
         "modules": [
           "M01 Data Processing"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Data Processing",
+            "raw": "M01 Data Processing"
+          }
+        ],
         "project": "Clean and visualise a sensor dataset.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 1,
+        "duration": "About 1 week, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -2579,8 +5544,27 @@ export const PATHWAYS = [
           "M02 Probability and descriptive statistics",
           "M03 Optimisation and error metrics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Vectors, matrices and transforms",
+            "raw": "M01 Vectors, matrices and transforms"
+          },
+          {
+            "code": "M02",
+            "title": "Probability and descriptive statistics",
+            "raw": "M02 Probability and descriptive statistics"
+          },
+          {
+            "code": "M03",
+            "title": "Optimisation and error metrics",
+            "raw": "M03 Optimisation and error metrics"
+          }
+        ],
         "project": "Notebook demonstrating vectors, probability and error metrics.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 7,
@@ -2594,8 +5578,32 @@ export const PATHWAYS = [
           "M03 Supervised Learning",
           "M04 Unsupervised Learning"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "AI & ML Introduction",
+            "raw": "M01 AI & ML Introduction"
+          },
+          {
+            "code": "M02",
+            "title": "Data Preparation",
+            "raw": "M02 Data Preparation"
+          },
+          {
+            "code": "M03",
+            "title": "Supervised Learning",
+            "raw": "M03 Supervised Learning"
+          },
+          {
+            "code": "M04",
+            "title": "Unsupervised Learning",
+            "raw": "M04 Unsupervised Learning"
+          }
+        ],
         "project": "Train and compare baseline models.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 8,
@@ -2607,8 +5615,22 @@ export const PATHWAYS = [
           "M01 Web Applications",
           "M02 IoT Messaging with MQTT"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Web Applications",
+            "raw": "M01 Web Applications"
+          },
+          {
+            "code": "M02",
+            "title": "IoT Messaging with MQTT",
+            "raw": "M02 IoT Messaging with MQTT"
+          }
+        ],
         "project": "REST service and secured MQTT messaging.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 9,
@@ -2621,8 +5643,27 @@ export const PATHWAYS = [
           "M02 Networking, volumes and Compose",
           "M03 Registries, deployment and logs"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Images and containers",
+            "raw": "M01 Images and containers"
+          },
+          {
+            "code": "M02",
+            "title": "Networking, volumes and Compose",
+            "raw": "M02 Networking, volumes and Compose"
+          },
+          {
+            "code": "M03",
+            "title": "Registries, deployment and logs",
+            "raw": "M03 Registries, deployment and logs"
+          }
+        ],
         "project": "Package and deploy a tested service; bridge to edge orchestration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 10,
@@ -2635,8 +5676,27 @@ export const PATHWAYS = [
           "M02 Frameworks & Model Export",
           "M03 Generative Models"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Neural Networks & PyTorch",
+            "raw": "M01 Neural Networks & PyTorch"
+          },
+          {
+            "code": "M02",
+            "title": "Frameworks & Model Export",
+            "raw": "M02 Frameworks & Model Export"
+          },
+          {
+            "code": "M03",
+            "title": "Generative Models",
+            "raw": "M03 Generative Models"
+          }
+        ],
         "project": "Train a neural network and export a model.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 11,
@@ -2649,8 +5709,27 @@ export const PATHWAYS = [
           "M02 LLM API Integration",
           "M03 RAG & AI Agents"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "NLP & Transformers",
+            "raw": "M01 NLP & Transformers"
+          },
+          {
+            "code": "M02",
+            "title": "LLM API Integration",
+            "raw": "M02 LLM API Integration"
+          },
+          {
+            "code": "M03",
+            "title": "RAG & AI Agents",
+            "raw": "M03 RAG & AI Agents"
+          }
+        ],
         "project": "Build a document assistant with retrieval and evaluation.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 12,
@@ -2663,8 +5742,27 @@ export const PATHWAYS = [
           "M02 Persistence and asynchronous processing",
           "M03 Observability, tests and deployment"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "API design and authentication",
+            "raw": "M01 API design and authentication"
+          },
+          {
+            "code": "M02",
+            "title": "Persistence and asynchronous processing",
+            "raw": "M02 Persistence and asynchronous processing"
+          },
+          {
+            "code": "M03",
+            "title": "Observability, tests and deployment",
+            "raw": "M03 Observability, tests and deployment"
+          }
+        ],
         "project": "Authenticated service with monitoring and integration tests.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       },
       {
         "seq": 13,
@@ -2680,8 +5778,42 @@ export const PATHWAYS = [
           "M05 External APIs",
           "M06 Final Project & Deployment"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Introduction & Setup",
+            "raw": "M01 Introduction & Setup"
+          },
+          {
+            "code": "M02",
+            "title": "Server Fundamentals",
+            "raw": "M02 Server Fundamentals"
+          },
+          {
+            "code": "M03",
+            "title": "Resources, Prompts & Clients",
+            "raw": "M03 Resources, Prompts & Clients"
+          },
+          {
+            "code": "M04",
+            "title": "Transports & Authorisation",
+            "raw": "M04 Transports & Authorisation"
+          },
+          {
+            "code": "M05",
+            "title": "External APIs",
+            "raw": "M05 External APIs"
+          },
+          {
+            "code": "M06",
+            "title": "Final Project & Deployment",
+            "raw": "M06 Final Project & Deployment"
+          }
+        ],
         "project": "Secure MCP tool server and client integration.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 5,
+        "duration": "About 5 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -2692,6 +5824,8 @@ export const PATHWAYS = [
     "trackName": "Software & Intelligent Application Engineering",
     "capstone": "Offline-capable Android app",
     "courseCount": 6,
+    "estimatedWeeks": 16,
+    "duration": "About 16 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 3,
       "Enrichment": 2,
@@ -2708,8 +5842,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -2722,8 +5870,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -2736,8 +5903,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -2749,8 +5935,22 @@ export const PATHWAYS = [
           "M01 Android Studio & Kotlin",
           "M02 App Architecture & UI"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Android Studio & Kotlin",
+            "raw": "M01 Android Studio & Kotlin"
+          },
+          {
+            "code": "M02",
+            "title": "App Architecture & UI",
+            "raw": "M02 App Architecture & UI"
+          }
+        ],
         "project": "Android application with tested UI.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -2762,8 +5962,22 @@ export const PATHWAYS = [
           "M01 Web Applications",
           "M02 IoT Messaging with MQTT"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Web Applications",
+            "raw": "M01 Web Applications"
+          },
+          {
+            "code": "M02",
+            "title": "IoT Messaging with MQTT",
+            "raw": "M02 IoT Messaging with MQTT"
+          }
+        ],
         "project": "REST service and secured MQTT messaging.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -2776,8 +5990,27 @@ export const PATHWAYS = [
           "M02 Offline storage and synchronisation",
           "M03 Secure connectivity, testing and release"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Mobile architecture and state management",
+            "raw": "M01 Mobile architecture and state management"
+          },
+          {
+            "code": "M02",
+            "title": "Offline storage and synchronisation",
+            "raw": "M02 Offline storage and synchronisation"
+          },
+          {
+            "code": "M03",
+            "title": "Secure connectivity, testing and release",
+            "raw": "M03 Secure connectivity, testing and release"
+          }
+        ],
         "project": "Offline-capable mobile app with secure API integration.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 4,
+        "duration": "About 4 weeks, 1–2 hours a day"
       }
     ]
   },
@@ -2788,6 +6021,8 @@ export const PATHWAYS = [
     "trackName": "Software & Intelligent Application Engineering",
     "capstone": "Connected worker mobile application",
     "courseCount": 6,
+    "estimatedWeeks": 17,
+    "duration": "About 17 weeks total, 1–2 hours a day",
     "segmentCounts": {
       "Foundation": 3,
       "Enrichment": 2,
@@ -2804,8 +6039,22 @@ export const PATHWAYS = [
           "M01 Python Basics",
           "M02 Intermediate Python"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Python Basics",
+            "raw": "M01 Python Basics"
+          },
+          {
+            "code": "M02",
+            "title": "Intermediate Python",
+            "raw": "M02 Intermediate Python"
+          }
+        ],
         "project": "Tested command-line application; focus on programming, not frameworks.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 2,
@@ -2818,8 +6067,27 @@ export const PATHWAYS = [
           "M02 Software structure and code review",
           "M03 Testing, debugging and documentation"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Git and collaborative workflows",
+            "raw": "M01 Git and collaborative workflows"
+          },
+          {
+            "code": "M02",
+            "title": "Software structure and code review",
+            "raw": "M02 Software structure and code review"
+          },
+          {
+            "code": "M03",
+            "title": "Testing, debugging and documentation",
+            "raw": "M03 Testing, debugging and documentation"
+          }
+        ],
         "project": "Version-controlled tested repository; shared professional practice.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 3,
@@ -2832,8 +6100,27 @@ export const PATHWAYS = [
           "M02 TCP/UDP and DNS",
           "M03 HTTP, TLS and network diagnostics"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "IP addressing and network layers",
+            "raw": "M01 IP addressing and network layers"
+          },
+          {
+            "code": "M02",
+            "title": "TCP/UDP and DNS",
+            "raw": "M02 TCP/UDP and DNS"
+          },
+          {
+            "code": "M03",
+            "title": "HTTP, TLS and network diagnostics",
+            "raw": "M03 HTTP, TLS and network diagnostics"
+          }
+        ],
         "project": "Diagnose a client-server connection; prerequisite bridge.",
-        "origin": "New proposal"
+        "origin": "New proposal",
+        "estimatedWeeks": 3,
+        "duration": "About 3 weeks, 1–2 hours a day"
       },
       {
         "seq": 4,
@@ -2845,8 +6132,22 @@ export const PATHWAYS = [
           "M01 Android Studio & Kotlin",
           "M02 App Architecture & UI"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Android Studio & Kotlin",
+            "raw": "M01 Android Studio & Kotlin"
+          },
+          {
+            "code": "M02",
+            "title": "App Architecture & UI",
+            "raw": "M02 App Architecture & UI"
+          }
+        ],
         "project": "Android application with tested UI.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 5,
@@ -2858,8 +6159,22 @@ export const PATHWAYS = [
           "M01 Web Applications",
           "M02 IoT Messaging with MQTT"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "Web Applications",
+            "raw": "M01 Web Applications"
+          },
+          {
+            "code": "M02",
+            "title": "IoT Messaging with MQTT",
+            "raw": "M02 IoT Messaging with MQTT"
+          }
+        ],
         "project": "REST service and secured MQTT messaging.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 2,
+        "duration": "About 2 weeks, 1–2 hours a day"
       },
       {
         "seq": 6,
@@ -2874,8 +6189,37 @@ export const PATHWAYS = [
           "M04 Calling, Camera, Devices & AI",
           "M05 Capstone Integration"
         ],
+        "moduleItems": [
+          {
+            "code": "M01",
+            "title": "SDK Integration",
+            "raw": "M01 SDK Integration"
+          },
+          {
+            "code": "M02",
+            "title": "Mock Server & Testing",
+            "raw": "M02 Mock Server & Testing"
+          },
+          {
+            "code": "M03",
+            "title": "Authentication & Live Stream",
+            "raw": "M03 Authentication & Live Stream"
+          },
+          {
+            "code": "M04",
+            "title": "Calling, Camera, Devices & AI",
+            "raw": "M04 Calling, Camera, Devices & AI"
+          },
+          {
+            "code": "M05",
+            "title": "Capstone Integration",
+            "raw": "M05 Capstone Integration"
+          }
+        ],
         "project": "Industrial Android application using iota-dm SDK.",
-        "origin": "Restructured original"
+        "origin": "Restructured original",
+        "estimatedWeeks": 5,
+        "duration": "About 5 weeks, 1–2 hours a day"
       }
     ]
   }
@@ -2891,8 +6235,22 @@ export const COURSES = [
       "M01 Python Basics",
       "M02 Intermediate Python"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Python Basics",
+        "raw": "M01 Python Basics"
+      },
+      {
+        "code": "M02",
+        "title": "Intermediate Python",
+        "raw": "M02 Intermediate Python"
+      }
+    ],
     "project": "Tested command-line application; focus on programming, not frameworks.",
     "origin": "Restructured original",
+    "estimatedWeeks": 2,
+    "duration": "About 2 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T02",
@@ -3067,8 +6425,17 @@ export const COURSES = [
     "modules": [
       "M01 Data Processing"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Data Processing",
+        "raw": "M01 Data Processing"
+      }
+    ],
     "project": "Clean and visualise a sensor dataset.",
     "origin": "Restructured original",
+    "estimatedWeeks": 1,
+    "duration": "About 1 week, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T02",
@@ -3191,8 +6558,27 @@ export const COURSES = [
       "M02 Processes, permissions and services",
       "M03 System resources and troubleshooting"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Linux shell and filesystem",
+        "raw": "M01 Linux shell and filesystem"
+      },
+      {
+        "code": "M02",
+        "title": "Processes, permissions and services",
+        "raw": "M02 Processes, permissions and services"
+      },
+      {
+        "code": "M03",
+        "title": "System resources and troubleshooting",
+        "raw": "M03 System resources and troubleshooting"
+      }
+    ],
     "project": "Shell-based system health report; prerequisite bridge.",
     "origin": "New proposal",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T02",
@@ -3333,8 +6719,27 @@ export const COURSES = [
       "M02 TCP/UDP and DNS",
       "M03 HTTP, TLS and network diagnostics"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "IP addressing and network layers",
+        "raw": "M01 IP addressing and network layers"
+      },
+      {
+        "code": "M02",
+        "title": "TCP/UDP and DNS",
+        "raw": "M02 TCP/UDP and DNS"
+      },
+      {
+        "code": "M03",
+        "title": "HTTP, TLS and network diagnostics",
+        "raw": "M03 HTTP, TLS and network diagnostics"
+      }
+    ],
     "project": "Diagnose a client-server connection; prerequisite bridge.",
     "origin": "New proposal",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T02",
@@ -3484,8 +6889,27 @@ export const COURSES = [
       "M02 Probability and descriptive statistics",
       "M03 Optimisation and error metrics"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Vectors, matrices and transforms",
+        "raw": "M01 Vectors, matrices and transforms"
+      },
+      {
+        "code": "M02",
+        "title": "Probability and descriptive statistics",
+        "raw": "M02 Probability and descriptive statistics"
+      },
+      {
+        "code": "M03",
+        "title": "Optimisation and error metrics",
+        "raw": "M03 Optimisation and error metrics"
+      }
+    ],
     "project": "Notebook demonstrating vectors, probability and error metrics.",
     "origin": "New proposal",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T02",
@@ -3617,8 +7041,27 @@ export const COURSES = [
       "M02 Sensors & Automation",
       "M03 Communication Buses"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Arduino, Electronics & Timing",
+        "raw": "M01 Arduino, Electronics & Timing"
+      },
+      {
+        "code": "M02",
+        "title": "Sensors & Automation",
+        "raw": "M02 Sensors & Automation"
+      },
+      {
+        "code": "M03",
+        "title": "Communication Buses",
+        "raw": "M03 Communication Buses"
+      }
+    ],
     "project": "Sensor interface on a microcontroller; include low-voltage lab safety.",
     "origin": "Restructured original",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T03"
     ],
@@ -3665,8 +7108,32 @@ export const COURSES = [
       "M03 Supervised Learning",
       "M04 Unsupervised Learning"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "AI & ML Introduction",
+        "raw": "M01 AI & ML Introduction"
+      },
+      {
+        "code": "M02",
+        "title": "Data Preparation",
+        "raw": "M02 Data Preparation"
+      },
+      {
+        "code": "M03",
+        "title": "Supervised Learning",
+        "raw": "M03 Supervised Learning"
+      },
+      {
+        "code": "M04",
+        "title": "Unsupervised Learning",
+        "raw": "M04 Unsupervised Learning"
+      }
+    ],
     "project": "Train and compare baseline models.",
     "origin": "Restructured original",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T02",
@@ -3789,8 +7256,27 @@ export const COURSES = [
       "M02 Software structure and code review",
       "M03 Testing, debugging and documentation"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Git and collaborative workflows",
+        "raw": "M01 Git and collaborative workflows"
+      },
+      {
+        "code": "M02",
+        "title": "Software structure and code review",
+        "raw": "M02 Software structure and code review"
+      },
+      {
+        "code": "M03",
+        "title": "Testing, debugging and documentation",
+        "raw": "M03 Testing, debugging and documentation"
+      }
+    ],
     "project": "Version-controlled tested repository; shared professional practice.",
     "origin": "New proposal",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T02",
@@ -3948,8 +7434,22 @@ export const COURSES = [
       "M01 Foundations & Edge AI",
       "M02 Edge Computing & Hardware"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Foundations & Edge AI",
+        "raw": "M01 Foundations & Edge AI"
+      },
+      {
+        "code": "M02",
+        "title": "Edge Computing & Hardware",
+        "raw": "M02 Edge Computing & Hardware"
+      }
+    ],
     "project": "Compare compute platforms for a given workload.",
     "origin": "Restructured original",
+    "estimatedWeeks": 2,
+    "duration": "About 2 weeks, 1–2 hours a day",
     "trackIds": [
       "T02",
       "T03"
@@ -4004,8 +7504,22 @@ export const COURSES = [
       "M01 Web Applications",
       "M02 IoT Messaging with MQTT"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Web Applications",
+        "raw": "M01 Web Applications"
+      },
+      {
+        "code": "M02",
+        "title": "IoT Messaging with MQTT",
+        "raw": "M02 IoT Messaging with MQTT"
+      }
+    ],
     "project": "REST service and secured MQTT messaging.",
     "origin": "Restructured original",
+    "estimatedWeeks": 2,
+    "duration": "About 2 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T02",
@@ -4110,8 +7624,32 @@ export const COURSES = [
       "M03 Responsible AI",
       "M04 Mini Project"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Evaluation & Model Selection",
+        "raw": "M01 Evaluation & Model Selection"
+      },
+      {
+        "code": "M02",
+        "title": "Reinforcement Learning Basics",
+        "raw": "M02 Reinforcement Learning Basics"
+      },
+      {
+        "code": "M03",
+        "title": "Responsible AI",
+        "raw": "M03 Responsible AI"
+      },
+      {
+        "code": "M04",
+        "title": "Mini Project",
+        "raw": "M04 Mini Project"
+      }
+    ],
     "project": "Evaluated ML model with responsible AI report.",
     "origin": "Restructured original",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T03"
@@ -4149,8 +7687,27 @@ export const COURSES = [
       "M02 Frameworks & Model Export",
       "M03 Generative Models"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Neural Networks & PyTorch",
+        "raw": "M01 Neural Networks & PyTorch"
+      },
+      {
+        "code": "M02",
+        "title": "Frameworks & Model Export",
+        "raw": "M02 Frameworks & Model Export"
+      },
+      {
+        "code": "M03",
+        "title": "Generative Models",
+        "raw": "M03 Generative Models"
+      }
+    ],
     "project": "Train a neural network and export a model.",
     "origin": "Restructured original",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T02",
@@ -4262,8 +7819,17 @@ export const COURSES = [
     "modules": [
       "M01 Computer Vision"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Computer Vision",
+        "raw": "M01 Computer Vision"
+      }
+    ],
     "project": "Train and evaluate a PPE detector.",
     "origin": "Restructured original",
+    "estimatedWeeks": 2,
+    "duration": "About 2 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T04"
@@ -4310,8 +7876,27 @@ export const COURSES = [
       "M02 LLM API Integration",
       "M03 RAG & AI Agents"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "NLP & Transformers",
+        "raw": "M01 NLP & Transformers"
+      },
+      {
+        "code": "M02",
+        "title": "LLM API Integration",
+        "raw": "M02 LLM API Integration"
+      },
+      {
+        "code": "M03",
+        "title": "RAG & AI Agents",
+        "raw": "M03 RAG & AI Agents"
+      }
+    ],
     "project": "Build a document assistant with retrieval and evaluation.",
     "origin": "Restructured original",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T05",
@@ -4359,8 +7944,27 @@ export const COURSES = [
       "M02 Networking, volumes and Compose",
       "M03 Registries, deployment and logs"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Images and containers",
+        "raw": "M01 Images and containers"
+      },
+      {
+        "code": "M02",
+        "title": "Networking, volumes and Compose",
+        "raw": "M02 Networking, volumes and Compose"
+      },
+      {
+        "code": "M03",
+        "title": "Registries, deployment and logs",
+        "raw": "M03 Registries, deployment and logs"
+      }
+    ],
     "project": "Package and deploy a tested service; bridge to edge orchestration.",
     "origin": "New proposal",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T02",
@@ -4483,8 +8087,27 @@ export const COURSES = [
       "M02 IoT & Smart Systems",
       "M03 Final Project"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Robotics",
+        "raw": "M01 Robotics"
+      },
+      {
+        "code": "M02",
+        "title": "IoT & Smart Systems",
+        "raw": "M02 IoT & Smart Systems"
+      },
+      {
+        "code": "M03",
+        "title": "Final Project",
+        "raw": "M03 Final Project"
+      }
+    ],
     "project": "Build a connected low-voltage automation prototype.",
     "origin": "Restructured original",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T03"
     ],
@@ -4511,8 +8134,22 @@ export const COURSES = [
       "M01 Industrial Sensors",
       "M02 Calibration & Selection"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Industrial Sensors",
+        "raw": "M01 Industrial Sensors"
+      },
+      {
+        "code": "M02",
+        "title": "Calibration & Selection",
+        "raw": "M02 Calibration & Selection"
+      }
+    ],
     "project": "Sensor selection and calibration study.",
     "origin": "Restructured original",
+    "estimatedWeeks": 2,
+    "duration": "About 2 weeks, 1–2 hours a day",
     "trackIds": [
       "T03"
     ],
@@ -4548,8 +8185,22 @@ export const COURSES = [
       "M01 Industrial Protocols",
       "M02 IIoT Data Flow & Visualisation"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Industrial Protocols",
+        "raw": "M01 Industrial Protocols"
+      },
+      {
+        "code": "M02",
+        "title": "IIoT Data Flow & Visualisation",
+        "raw": "M02 IIoT Data Flow & Visualisation"
+      }
+    ],
     "project": "Modbus/MQTT telemetry dashboard.",
     "origin": "Restructured original",
+    "estimatedWeeks": 2,
+    "duration": "About 2 weeks, 1–2 hours a day",
     "trackIds": [
       "T03"
     ],
@@ -4587,8 +8238,32 @@ export const COURSES = [
       "M03 Discovery & Management",
       "M04 Media & Streaming"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "ONVIF & Python Setup",
+        "raw": "M01 ONVIF & Python Setup"
+      },
+      {
+        "code": "M02",
+        "title": "Understanding ONVIF",
+        "raw": "M02 Understanding ONVIF"
+      },
+      {
+        "code": "M03",
+        "title": "Discovery & Management",
+        "raw": "M03 Discovery & Management"
+      },
+      {
+        "code": "M04",
+        "title": "Media & Streaming",
+        "raw": "M04 Media & Streaming"
+      }
+    ],
     "project": "Camera discovery and live-stream viewer.",
     "origin": "Restructured original",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T01"
     ],
@@ -4614,8 +8289,17 @@ export const COURSES = [
     "modules": [
       "M01 Physical AI, Sensors & ROS 2"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Physical AI, Sensors & ROS 2",
+        "raw": "M01 Physical AI, Sensors & ROS 2"
+      }
+    ],
     "project": "ROS 2 simulated robot with sensor topics.",
     "origin": "Restructured original",
+    "estimatedWeeks": 2,
+    "duration": "About 2 weeks, 1–2 hours a day",
     "trackIds": [
       "T04"
     ],
@@ -4661,8 +8345,27 @@ export const COURSES = [
       "M02 Tracking & Interaction",
       "M03 Rendering & Performance"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "XR Foundations & Unity",
+        "raw": "M01 XR Foundations & Unity"
+      },
+      {
+        "code": "M02",
+        "title": "Tracking & Interaction",
+        "raw": "M02 Tracking & Interaction"
+      },
+      {
+        "code": "M03",
+        "title": "Rendering & Performance",
+        "raw": "M03 Rendering & Performance"
+      }
+    ],
     "project": "Interactive anchored AR scene.",
     "origin": "Restructured original",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T05"
     ],
@@ -4698,8 +8401,22 @@ export const COURSES = [
       "M01 Android Studio & Kotlin",
       "M02 App Architecture & UI"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Android Studio & Kotlin",
+        "raw": "M01 Android Studio & Kotlin"
+      },
+      {
+        "code": "M02",
+        "title": "App Architecture & UI",
+        "raw": "M02 App Architecture & UI"
+      }
+    ],
     "project": "Android application with tested UI.",
     "origin": "Restructured original",
+    "estimatedWeeks": 2,
+    "duration": "About 2 weeks, 1–2 hours a day",
     "trackIds": [
       "T06"
     ],
@@ -4740,8 +8457,47 @@ export const COURSES = [
       "M06 Edge AI & Computer Vision",
       "M07 Industrial Edge AI Integration"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Hardware & Optimisation",
+        "raw": "M01 Hardware & Optimisation"
+      },
+      {
+        "code": "M02",
+        "title": "Edge AI Deployment",
+        "raw": "M02 Edge AI Deployment"
+      },
+      {
+        "code": "M03",
+        "title": "Data Management",
+        "raw": "M03 Data Management"
+      },
+      {
+        "code": "M04",
+        "title": "Security & Privacy",
+        "raw": "M04 Security & Privacy"
+      },
+      {
+        "code": "M05",
+        "title": "Applications & Capstone",
+        "raw": "M05 Applications & Capstone"
+      },
+      {
+        "code": "M06",
+        "title": "Edge AI & Computer Vision",
+        "raw": "M06 Edge AI & Computer Vision"
+      },
+      {
+        "code": "M07",
+        "title": "Industrial Edge AI Integration",
+        "raw": "M07 Industrial Edge AI Integration"
+      }
+    ],
     "project": "Deploy and benchmark an edge AI pipeline.",
     "origin": "Restructured original",
+    "estimatedWeeks": 6,
+    "duration": "About 6 weeks, 1–2 hours a day",
     "trackIds": [
       "T02",
       "T03"
@@ -4787,8 +8543,22 @@ export const COURSES = [
       "M01 Introduction & Model Basics",
       "M02 Model Conversion (OVC) & Runtime"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Introduction & Model Basics",
+        "raw": "M01 Introduction & Model Basics"
+      },
+      {
+        "code": "M02",
+        "title": "Model Conversion (OVC) & Runtime",
+        "raw": "M02 Model Conversion (OVC) & Runtime"
+      }
+    ],
     "project": "Convert and execute a model with OpenVINO.",
     "origin": "Restructured original",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T02"
     ],
@@ -4817,8 +8587,32 @@ export const COURSES = [
       "M03 Inference Optimisation",
       "M04 End-to-End Pipeline & GenAI"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Dynamic Shapes & Runtime Comparison",
+        "raw": "M01 Dynamic Shapes & Runtime Comparison"
+      },
+      {
+        "code": "M02",
+        "title": "Precision Optimisation",
+        "raw": "M02 Precision Optimisation"
+      },
+      {
+        "code": "M03",
+        "title": "Inference Optimisation",
+        "raw": "M03 Inference Optimisation"
+      },
+      {
+        "code": "M04",
+        "title": "End-to-End Pipeline & GenAI",
+        "raw": "M04 End-to-End Pipeline & GenAI"
+      }
+    ],
     "project": "Quantisation and throughput benchmark report.",
     "origin": "Restructured original",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T02"
     ],
@@ -4849,8 +8643,42 @@ export const COURSES = [
       "M05 Profiling & Optimisation",
       "M06 Use Cases & Capstone"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Qualcomm AI Stack & Setup",
+        "raw": "M01 Qualcomm AI Stack & Setup"
+      },
+      {
+        "code": "M02",
+        "title": "Model Conversion",
+        "raw": "M02 Model Conversion"
+      },
+      {
+        "code": "M03",
+        "title": "Quantisation & Precision",
+        "raw": "M03 Quantisation & Precision"
+      },
+      {
+        "code": "M04",
+        "title": "On-Device Execution",
+        "raw": "M04 On-Device Execution"
+      },
+      {
+        "code": "M05",
+        "title": "Profiling & Optimisation",
+        "raw": "M05 Profiling & Optimisation"
+      },
+      {
+        "code": "M06",
+        "title": "Use Cases & Capstone",
+        "raw": "M06 Use Cases & Capstone"
+      }
+    ],
     "project": "Profile an on-device AI model across supported targets.",
     "origin": "Restructured original",
+    "estimatedWeeks": 5,
+    "duration": "About 5 weeks, 1–2 hours a day",
     "trackIds": [
       "T02"
     ],
@@ -4878,8 +8706,27 @@ export const COURSES = [
       "M02 Serving Models with MAX",
       "M03 Major Project"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Modular & MAX Fundamentals",
+        "raw": "M01 Modular & MAX Fundamentals"
+      },
+      {
+        "code": "M02",
+        "title": "Serving Models with MAX",
+        "raw": "M02 Serving Models with MAX"
+      },
+      {
+        "code": "M03",
+        "title": "Major Project",
+        "raw": "M03 Major Project"
+      }
+    ],
     "project": "Serve a model through an API; validate target support.",
     "origin": "Restructured original",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T02"
     ],
@@ -4906,8 +8753,22 @@ export const COURSES = [
       "M01 Mojo 1.0 Fundamentals",
       "M02 Performance & Portability"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Mojo 1.0 Fundamentals",
+        "raw": "M01 Mojo 1.0 Fundamentals"
+      },
+      {
+        "code": "M02",
+        "title": "Performance & Portability",
+        "raw": "M02 Performance & Portability"
+      }
+    ],
     "project": "Benchmark Mojo against a Python baseline.",
     "origin": "Restructured original",
+    "estimatedWeeks": 3,
+    "duration": "About 3 weeks, 1–2 hours a day",
     "trackIds": [
       "T02"
     ],
@@ -4938,8 +8799,42 @@ export const COURSES = [
       "M05 AI Model at the Edge",
       "M06 End-to-End Mini Project"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Edge Nodes & Containers Recap",
+        "raw": "M01 Edge Nodes & Containers Recap"
+      },
+      {
+        "code": "M02",
+        "title": "Python Services & Compose",
+        "raw": "M02 Python Services & Compose"
+      },
+      {
+        "code": "M03",
+        "title": "ZEDEDA Platform & Onboarding",
+        "raw": "M03 ZEDEDA Platform & Onboarding"
+      },
+      {
+        "code": "M04",
+        "title": "Remote Deployment with ZEDEDA",
+        "raw": "M04 Remote Deployment with ZEDEDA"
+      },
+      {
+        "code": "M05",
+        "title": "AI Model at the Edge",
+        "raw": "M05 AI Model at the Edge"
+      },
+      {
+        "code": "M06",
+        "title": "End-to-End Mini Project",
+        "raw": "M06 End-to-End Mini Project"
+      }
+    ],
     "project": "Remote deployment and update demonstration; sandbox needed.",
     "origin": "Restructured original",
+    "estimatedWeeks": 5,
+    "duration": "About 5 weeks, 1–2 hours a day",
     "trackIds": [
       "T02"
     ],
@@ -4969,8 +8864,37 @@ export const COURSES = [
       "M04 Learning for Physical Systems",
       "M05 Integration & Final Project"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Perception",
+        "raw": "M01 Perception"
+      },
+      {
+        "code": "M02",
+        "title": "State Estimation",
+        "raw": "M02 State Estimation"
+      },
+      {
+        "code": "M03",
+        "title": "Planning & Control",
+        "raw": "M03 Planning & Control"
+      },
+      {
+        "code": "M04",
+        "title": "Learning for Physical Systems",
+        "raw": "M04 Learning for Physical Systems"
+      },
+      {
+        "code": "M05",
+        "title": "Integration & Final Project",
+        "raw": "M05 Integration & Final Project"
+      }
+    ],
     "project": "Simulated autonomous navigation with safety checks.",
     "origin": "Restructured original",
+    "estimatedWeeks": 5,
+    "duration": "About 5 weeks, 1–2 hours a day",
     "trackIds": [
       "T04"
     ],
@@ -4998,8 +8922,27 @@ export const COURSES = [
       "M02 Spatial UI & Use Cases",
       "M03 Development & Delivery"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Platform Tracking APIs & Passthrough",
+        "raw": "M01 Platform Tracking APIs & Passthrough"
+      },
+      {
+        "code": "M02",
+        "title": "Spatial UI & Use Cases",
+        "raw": "M02 Spatial UI & Use Cases"
+      },
+      {
+        "code": "M03",
+        "title": "Development & Delivery",
+        "raw": "M03 Development & Delivery"
+      }
+    ],
     "project": "Tested spatial interface with performance report.",
     "origin": "Restructured original",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T05"
     ],
@@ -5039,8 +8982,42 @@ export const COURSES = [
       "M05 External APIs",
       "M06 Final Project & Deployment"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Introduction & Setup",
+        "raw": "M01 Introduction & Setup"
+      },
+      {
+        "code": "M02",
+        "title": "Server Fundamentals",
+        "raw": "M02 Server Fundamentals"
+      },
+      {
+        "code": "M03",
+        "title": "Resources, Prompts & Clients",
+        "raw": "M03 Resources, Prompts & Clients"
+      },
+      {
+        "code": "M04",
+        "title": "Transports & Authorisation",
+        "raw": "M04 Transports & Authorisation"
+      },
+      {
+        "code": "M05",
+        "title": "External APIs",
+        "raw": "M05 External APIs"
+      },
+      {
+        "code": "M06",
+        "title": "Final Project & Deployment",
+        "raw": "M06 Final Project & Deployment"
+      }
+    ],
     "project": "Secure MCP tool server and client integration.",
     "origin": "Restructured original",
+    "estimatedWeeks": 5,
+    "duration": "About 5 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T05",
@@ -5090,8 +9067,37 @@ export const COURSES = [
       "M04 Calling, Camera, Devices & AI",
       "M05 Capstone Integration"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "SDK Integration",
+        "raw": "M01 SDK Integration"
+      },
+      {
+        "code": "M02",
+        "title": "Mock Server & Testing",
+        "raw": "M02 Mock Server & Testing"
+      },
+      {
+        "code": "M03",
+        "title": "Authentication & Live Stream",
+        "raw": "M03 Authentication & Live Stream"
+      },
+      {
+        "code": "M04",
+        "title": "Calling, Camera, Devices & AI",
+        "raw": "M04 Calling, Camera, Devices & AI"
+      },
+      {
+        "code": "M05",
+        "title": "Capstone Integration",
+        "raw": "M05 Capstone Integration"
+      }
+    ],
     "project": "Industrial Android application using iota-dm SDK.",
     "origin": "Restructured original",
+    "estimatedWeeks": 5,
+    "duration": "About 5 weeks, 1–2 hours a day",
     "trackIds": [
       "T06"
     ],
@@ -5120,8 +9126,32 @@ export const COURSES = [
       "M03 Forecasting and evaluation",
       "M04 Alert integration"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Time-series preparation and baselines",
+        "raw": "M01 Time-series preparation and baselines"
+      },
+      {
+        "code": "M02",
+        "title": "Unsupervised anomaly detection",
+        "raw": "M02 Unsupervised anomaly detection"
+      },
+      {
+        "code": "M03",
+        "title": "Forecasting and evaluation",
+        "raw": "M03 Forecasting and evaluation"
+      },
+      {
+        "code": "M04",
+        "title": "Alert integration",
+        "raw": "M04 Alert integration"
+      }
+    ],
     "project": "Time-series anomaly detector with evaluation.",
     "origin": "New proposal",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T01",
       "T03"
@@ -5159,8 +9189,27 @@ export const COURSES = [
       "M02 Detection, tracking and event logic",
       "M03 Performance and reliability testing"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Video ingest and preprocessing",
+        "raw": "M01 Video ingest and preprocessing"
+      },
+      {
+        "code": "M02",
+        "title": "Detection, tracking and event logic",
+        "raw": "M02 Detection, tracking and event logic"
+      },
+      {
+        "code": "M03",
+        "title": "Performance and reliability testing",
+        "raw": "M03 Performance and reliability testing"
+      }
+    ],
     "project": "Real-time video analytics pipeline with latency and accuracy report.",
     "origin": "New proposal",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T01"
     ],
@@ -5188,8 +9237,27 @@ export const COURSES = [
       "M02 Actuator control and fault handling",
       "M03 Connectivity and system testing"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Real-time firmware and scheduling",
+        "raw": "M01 Real-time firmware and scheduling"
+      },
+      {
+        "code": "M02",
+        "title": "Actuator control and fault handling",
+        "raw": "M02 Actuator control and fault handling"
+      },
+      {
+        "code": "M03",
+        "title": "Connectivity and system testing",
+        "raw": "M03 Connectivity and system testing"
+      }
+    ],
     "project": "Reliable sensor-actuator system with fault handling.",
     "origin": "New proposal",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T03"
     ],
@@ -5217,8 +9285,27 @@ export const COURSES = [
       "M02 Telemetry storage and alarms",
       "M03 Authentication, resilience and acceptance tests"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Gateway and protocol integration",
+        "raw": "M01 Gateway and protocol integration"
+      },
+      {
+        "code": "M02",
+        "title": "Telemetry storage and alarms",
+        "raw": "M02 Telemetry storage and alarms"
+      },
+      {
+        "code": "M03",
+        "title": "Authentication, resilience and acceptance tests",
+        "raw": "M03 Authentication, resilience and acceptance tests"
+      }
+    ],
     "project": "Integrated industrial telemetry with alarms and security.",
     "origin": "New proposal",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T03"
     ],
@@ -5255,8 +9342,27 @@ export const COURSES = [
       "M02 Lifecycle and diagnostics",
       "M03 Launch, testing and integration"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "ROS 2 packages, services and actions",
+        "raw": "M01 ROS 2 packages, services and actions"
+      },
+      {
+        "code": "M02",
+        "title": "Lifecycle and diagnostics",
+        "raw": "M02 Lifecycle and diagnostics"
+      },
+      {
+        "code": "M03",
+        "title": "Launch, testing and integration",
+        "raw": "M03 Launch, testing and integration"
+      }
+    ],
     "project": "ROS 2 package with lifecycle, diagnostics and integration tests.",
     "origin": "New proposal",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T04"
     ],
@@ -5284,8 +9390,27 @@ export const COURSES = [
       "M02 Sensor fusion and state estimation",
       "M03 Perception validation and error analysis"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Camera/depth calibration and coordinates",
+        "raw": "M01 Camera/depth calibration and coordinates"
+      },
+      {
+        "code": "M02",
+        "title": "Sensor fusion and state estimation",
+        "raw": "M02 Sensor fusion and state estimation"
+      },
+      {
+        "code": "M03",
+        "title": "Perception validation and error analysis",
+        "raw": "M03 Perception validation and error analysis"
+      }
+    ],
     "project": "Fuse simulated camera/depth and inertial data; measure error.",
     "origin": "New proposal",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T04"
     ],
@@ -5313,8 +9438,27 @@ export const COURSES = [
       "M02 Persistence and asynchronous processing",
       "M03 Observability, tests and deployment"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "API design and authentication",
+        "raw": "M01 API design and authentication"
+      },
+      {
+        "code": "M02",
+        "title": "Persistence and asynchronous processing",
+        "raw": "M02 Persistence and asynchronous processing"
+      },
+      {
+        "code": "M03",
+        "title": "Observability, tests and deployment",
+        "raw": "M03 Observability, tests and deployment"
+      }
+    ],
     "project": "Authenticated service with monitoring and integration tests.",
     "origin": "New proposal",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T06"
     ],
@@ -5342,8 +9486,27 @@ export const COURSES = [
       "M02 Offline storage and synchronisation",
       "M03 Secure connectivity, testing and release"
     ],
+    "moduleItems": [
+      {
+        "code": "M01",
+        "title": "Mobile architecture and state management",
+        "raw": "M01 Mobile architecture and state management"
+      },
+      {
+        "code": "M02",
+        "title": "Offline storage and synchronisation",
+        "raw": "M02 Offline storage and synchronisation"
+      },
+      {
+        "code": "M03",
+        "title": "Secure connectivity, testing and release",
+        "raw": "M03 Secure connectivity, testing and release"
+      }
+    ],
     "project": "Offline-capable mobile app with secure API integration.",
     "origin": "New proposal",
+    "estimatedWeeks": 4,
+    "duration": "About 4 weeks, 1–2 hours a day",
     "trackIds": [
       "T06"
     ],
@@ -5364,25 +9527,13 @@ export const COURSES = [
 ];
 
 export const AUDIENCE_TABS = {
-  segmentation: {
-    title: 'Prerequisite-Aware Progression: Foundation → Enrichment → Specialisation',
-    subtitle:
-      'Every pathway sequences courses in dependency order so learners master core engineering bridges before tackling domain enrichment and production specialisations.',
-    highlights: [
-      'Foundation (Foundational Level • F01–F09): Shared core skills in Python, Linux, Networking, Math, ML, Git & Embedded basics',
-      'Enrichment (Intermediate Level • E01–E13): Applied Deep Learning, Computer Vision, GenAI, Containers, IIoT, ROS 2, XR & Android',
-      'Specialisation (Advanced Level • S01–S19): Production deployment on OpenVINO, Qualcomm AI Runtime, MAX/Mojo, ZEDEDA, MCP & iota-dm',
-      '18 Pathway Capstones uniting every course project into an end-to-end deployable system',
-    ],
-    cta: 'Explore Pathway Sequences',
-  },
   enterprise: {
     title: 'Role-Based Workforce Enablement Across 6 Engineering Tracks',
     subtitle:
       'Upskill software, embedded, AI, and field engineering teams with targeted pathways mapped directly to industrial deployment stacks.',
     highlights: [
       'Custom cohorts aligned to specific tracks from Applied ML and Edge HPC to Industrial IoT and Connected Worker Apps',
-      'Shared Foundation bridges eliminate prerequisite gaps across cross-functional engineering teams',
+      'Shared prerequisite courses eliminate skill gaps across cross-functional engineering teams',
       'Practical project milestones in every course: tested repositories, latency benchmarks, and integration reports',
       'Capstone deliverables including remote ZEDEDA fleet demos, ROS 2 packages, and MCP tool servers',
     ],
@@ -5391,12 +9542,12 @@ export const AUDIENCE_TABS = {
   university: {
     title: 'Modular Curriculum Ready for Academic Tracks & Capstone Labs',
     subtitle:
-      'Adopt individual courses or complete multi-stage pathways spanning 131 structured modules with clear project deliverables.',
+      'Adopt individual courses or complete multi-stage pathways spanning 131 structured modules with clear weekly pacing and project deliverables.',
     highlights: [
-      'Clean separation between Foundation prerequisites, Enrichment labs, and Advanced Specialisation capstones',
-      'Re-usable shared core courses (F01–F09) let departments run multiple tracks efficiently',
+      'Clear progression from shared prerequisites to domain labs and final-year capstone systems',
+      'Reusable core courses let departments run multiple engineering tracks efficiently',
       'Covers industry toolchains: PyTorch, OpenVINO, Qualcomm AI Runtime, Mojo, ROS 2, ONVIF, Unity & Kotlin',
-      'Structured module progression supports semester planning, technical bootcamps, and final-year capstones',
+      'Structured module pacing supports semester planning, technical bootcamps, and student capstones',
     ],
     cta: 'Request Academic Access',
   },
@@ -5404,23 +9555,19 @@ export const AUDIENCE_TABS = {
 
 export const FAQS = [
   {
-    q: 'How is the curriculum structured from Track to Module?',
-    a: 'The curriculum follows a four-tier hierarchy: 6 Tracks (T01–T06) group related engineering domains; 18 Pathways (P01–P18) define prerequisite-aware learning sequences ending in a Pathway Capstone; 41 Courses (F01–F09, E01–E13, S01–S19) cover targeted competencies; and 131 ordered Modules (M01+) break each course into teachable units.',
+    q: 'How do I read the short codes (T, P, F, E, S, M)?',
+    a: 'Every item shows its full name first, followed by a short reference code: T = Track (subject area), P = Pathway (guided sequence), F = Foundation Course, E = Enrichment Course, S = Specialisation Course, and M = Module (individual learning unit).',
   },
   {
-    q: 'What do Foundation, Enrichment, and Specialisation mean?',
-    a: 'These three segments define progressive engineering depth. Foundation (F01–F09) establishes Foundational-level prerequisites such as Python, Linux, networking, mathematics, and software engineering. Enrichment (E01–E13) provides Intermediate-level applied skills like Deep Learning, Computer Vision, NLP/GenAI, IIoT, ROS 2, XR, and Android. Specialisation (S01–S19) delivers Advanced-level production engineering and platform mastery.',
+    q: 'How long does a course or pathway take to complete?',
+    a: 'Each course displays an estimated study pace based on its modules and complexity—typically 1 to 6 weeks at 1–2 hours a day. Pathways combine multiple courses sequentially toward a final capstone.',
   },
   {
     q: 'Why do Foundation and Enrichment courses appear in multiple pathways?',
-    a: 'Core engineering disciplines—such as Python Programming Fundamentals (F01), Software Engineering Fundamentals (F08), or Containerisation & Application Deployment (E06)—serve as shared prerequisite bridges. Learners only need to master each shared course once while unlocking multiple pathways.',
+    a: 'Core skills—such as Python Programming Fundamentals (Course F01), Software Engineering Fundamentals (Course F08), or Containerisation & Application Deployment (Course E06)—serve as shared building blocks. You only complete each shared course once while unlocking multiple pathways.',
   },
   {
     q: 'What does every pathway conclude with?',
-    a: 'Each of the 18 pathways culminates in a concrete Pathway Capstone—ranging from a Predictive Maintenance Model (P01) and Optimised Intel Inference Pipeline (P04) to Sensor Anomaly Detection at the Edge (P10), Autonomous Navigation in Simulation (P12), and a Connected Worker Mobile Application (P18).',
-  },
-  {
-    q: 'Can we filter courses by Track, Pathway, or Segment level?',
-    a: 'Yes. In the Pathway Sequence Explorer and Course Catalog, you can filter by any of the 6 Tracks, select any of the 18 Pathways to view courses in prerequisite-aware sequence order, or filter by Foundation (Foundational), Enrichment (Intermediate), and Specialisation (Advanced).',
+    a: 'Each of the 18 pathways ends with a concrete Pathway Capstone—ranging from a Predictive Maintenance Model (Pathway P01) and Optimised Intel Inference Pipeline (Pathway P04) to Autonomous Navigation in Simulation (Pathway P12) and a Connected Worker Mobile Application (Pathway P18).',
   },
 ];

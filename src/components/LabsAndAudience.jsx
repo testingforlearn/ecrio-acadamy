@@ -1,12 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, ChevronDown, ChevronUp, Layers } from 'lucide-react';
-import { AUDIENCE_TABS, FAQS, PATHWAYS, SEGMENT_LEVELS, TRACKS } from '../data/academyData';
-
-const SEGMENT_CLASS = {
-  Foundation: 'ea-seg-foundation',
-  Enrichment: 'ea-seg-enrichment',
-  Specialisation: 'ea-seg-specialisation',
-};
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, ChevronUp, Clock, Layers } from 'lucide-react';
+import { AUDIENCE_TABS, FAQS, PATHWAYS, TRACKS } from '../data/academyData';
 
 export function CapstonesPage({ onNavigate }) {
   const [selectedTrackFilter, setSelectedTrackFilter] = useState('All');
@@ -32,12 +26,11 @@ export function CapstonesPage({ onNavigate }) {
 
         <div className="ea-section-head">
           <div>
-            <span className="ea-section-tag">18 Pathway Capstones (P01 – P18)</span>
-            <h1>Real-World Capstone Systems Across Every Pathway</h1>
+            <span className="ea-section-tag">18 Real-World Capstone Systems</span>
+            <h1>Pathway Capstones Across Every Engineering Track</h1>
             <p>
-              Each pathway integrates its Foundation, Enrichment, and Specialisation projects into a
-              cohesive end-to-end engineering capstone. Click any card to inspect its pathway
-              sequence.
+              Each pathway integrates its course projects into a final capstone system. Click any
+              card to view the full pathway sequence and weekly schedule.
             </p>
           </div>
         </div>
@@ -57,7 +50,7 @@ export function CapstonesPage({ onNavigate }) {
               className={`ea-explorer-tab ${selectedTrackFilter === track.id ? 'active' : ''}`}
               onClick={() => setSelectedTrackFilter(track.id)}
             >
-              <span className="ea-mono">{track.id}</span> {track.name}
+              {track.name} <small className="ea-mono">({track.id})</small>
             </button>
           ))}
         </div>
@@ -70,14 +63,15 @@ export function CapstonesPage({ onNavigate }) {
               onClick={() => onNavigate(`/pathways/${pw.id}`)}
             >
               <div className="ea-lab-header">
-                <span className="ea-lab-badge">
-                  {pw.trackId} • {pw.trackName}
-                </span>
-                <span className="ea-lab-sdk">{pw.id}</span>
+                <span className="ea-lab-badge">{pw.trackName}</span>
+                <small className="ea-code-muted-dark">Pathway {pw.id}</small>
               </div>
               <h3>{pw.capstone}</h3>
               <div className="ea-lab-hw">
                 <Layers size={15} /> Pathway: {pw.name}
+              </div>
+              <div className="ea-lab-hw">
+                <Clock size={15} /> {pw.duration}
               </div>
               <div className="ea-lab-metrics">
                 <span className="ea-lab-metric ea-lab-metric-found">
@@ -106,111 +100,36 @@ export function CapstonesPage({ onNavigate }) {
   );
 }
 
-export function SegmentationPage({ onNavigate, onSelectSegment, onOpenEnroll }) {
-  const [audienceKey, setAudienceKey] = useState('segmentation');
+export function ProgramsAndFaqPage({ onNavigate, onOpenEnroll }) {
+  const [audienceKey, setAudienceKey] = useState('enterprise');
   const [openFaq, setOpenFaq] = useState(0);
   const activeAudience = AUDIENCE_TABS[audienceKey];
 
   return (
     <>
-      <section className="ea-section ea-page-section">
+      <section id="programs" className="ea-section ea-section-light ea-page-section">
         <div className="ea-container">
           <div className="ea-breadcrumb">
             <button type="button" className="ea-back-btn" onClick={() => onNavigate('/')}>
               <ArrowLeft size={16} /> Back to Home
             </button>
-            <span className="ea-breadcrumb-trail">Home / Segmentation, Delivery &amp; FAQ</span>
+            <span className="ea-breadcrumb-trail">Home / Programs &amp; FAQ</span>
           </div>
 
           <div className="ea-section-head">
             <div>
-              <span className="ea-section-tag">3-Tier Curriculum Segmentation</span>
-              <h1>Foundation, Enrichment &amp; Specialisation Explained</h1>
+              <span className="ea-section-tag">Enterprise &amp; Academic Delivery</span>
+              <h1>Designed for Engineering Teams, Universities &amp; Trainers</h1>
               <p>
-                Every course is classified into one of three progressive segments. Click any stage
-                card below to browse its courses in the catalog.
-              </p>
-            </div>
-          </div>
-
-          <div className="ea-testimonials-grid">
-            {SEGMENT_LEVELS.map((seg) => (
-              <article
-                key={seg.id}
-                className="ea-quote-card ea-clickable-card"
-                onClick={() => onSelectSegment(seg.id)}
-              >
-                <div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '10px',
-                      marginBottom: '14px',
-                    }}
-                  >
-                    <span className={`ea-seg-pill ${SEGMENT_CLASS[seg.id]}`}>{seg.stage}</span>
-                    <span className="ea-mono" style={{ fontSize: '0.78rem', color: '#4b5563' }}>
-                      {seg.codeRange}
-                    </span>
-                  </div>
-                  <h3 style={{ fontSize: '1.22rem', marginBottom: '8px' }}>{seg.level}</h3>
-                  <p className="ea-quote-text" style={{ marginBottom: '12px' }}>
-                    {seg.summary}
-                  </p>
-                </div>
-
-                <div className="ea-quote-author">
-                  <strong>Typical Project Deliverables</strong>
-                  <span>{seg.deliverables}</span>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '8px',
-                      marginTop: '10px',
-                    }}
-                  >
-                    <span className="ea-quote-vertical" style={{ marginTop: 0 }}>
-                      <Layers size={12} style={{ verticalAlign: 'middle', marginRight: '5px' }} />
-                      {seg.courseCount} Unique Courses
-                    </span>
-                    <span className="ea-inline-link-btn ea-inline-link-primary">
-                      View Courses <ArrowRight size={14} />
-                    </span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="programs" className="ea-section ea-section-light">
-        <div className="ea-container">
-          <div className="ea-section-head">
-            <div>
-              <span className="ea-section-tag">Curriculum Segmentation &amp; Delivery</span>
-              <h2>Structured Around Foundation, Enrichment &amp; Specialisation</h2>
-              <p>
-                Designed for progressive mastery—whether onboarding engineering teams, structuring
-                academic cohorts, or mapping prerequisite-aware technical pathways.
+                Adopt ready-to-run pathways and modular courses with clear weekly pacing and
+                measurable project milestones.
               </p>
             </div>
           </div>
 
           <div className="ea-audience-box">
             <div>
-              <div className="ea-audience-tabs" role="tablist" aria-label="Program Overview">
-                <button
-                  type="button"
-                  className={`ea-audience-tab ${audienceKey === 'segmentation' ? 'active' : ''}`}
-                  onClick={() => setAudienceKey('segmentation')}
-                >
-                  3-Stage Segmentation
-                </button>
+              <div className="ea-audience-tabs" role="tablist" aria-label="Program Audience">
                 <button
                   type="button"
                   className={`ea-audience-tab ${audienceKey === 'enterprise' ? 'active' : ''}`}
@@ -239,44 +158,34 @@ export function SegmentationPage({ onNavigate, onSelectSegment, onOpenEnroll }) 
                 ))}
               </ul>
 
-              <button
-                type="button"
-                className="ea-btn ea-btn-primary"
-                onClick={
-                  audienceKey === 'segmentation'
-                    ? () => onNavigate('/pathways')
-                    : onOpenEnroll
-                }
-              >
+              <button type="button" className="ea-btn ea-btn-primary" onClick={onOpenEnroll}>
                 {activeAudience.cta}
               </button>
             </div>
 
             <div className="ea-cert-preview">
-              <div className="ea-cert-seal">
-                <Award size={16} /> Curriculum Progression Model
-              </div>
-              <h4>Track → Pathway → Course → Module</h4>
+              <div className="ea-cert-seal">Curriculum Scope at a Glance</div>
+              <h4>From Track to Module</h4>
               <p>
-                Every pathway transitions learners through three clearly defined competency stages
-                toward a verified capstone system.
+                Every pathway connects structured weekly courses directly to an end-to-end capstone
+                system.
               </p>
               <div className="ea-cert-meta-grid">
                 <div>
-                  <span>Foundation (9 Courses)</span>
-                  <strong>Foundational • F01–F09</strong>
+                  <span>Tracks</span>
+                  <strong>6 Domain Tracks</strong>
                 </div>
                 <div>
-                  <span>Enrichment (13 Courses)</span>
-                  <strong>Intermediate • E01–E13</strong>
+                  <span>Pathways</span>
+                  <strong>18 Guided Sequences</strong>
                 </div>
                 <div>
-                  <span>Specialisation (19 Courses)</span>
-                  <strong>Advanced • S01–S19</strong>
+                  <span>Courses</span>
+                  <strong>41 Modular Courses</strong>
                 </div>
                 <div>
-                  <span>Scope</span>
-                  <strong>6 Tracks • 18 Pathways • 131 Modules</strong>
+                  <span>Modules</span>
+                  <strong>131 Learning Units</strong>
                 </div>
               </div>
             </div>
@@ -288,8 +197,8 @@ export function SegmentationPage({ onNavigate, onSelectSegment, onOpenEnroll }) 
         <div className="ea-container">
           <div className="ea-section-head" style={{ justifyContent: 'center', textAlign: 'center' }}>
             <div>
-              <span className="ea-section-tag">Curriculum FAQ</span>
-              <h2>How Tracks, Pathways &amp; Segments Work</h2>
+              <span className="ea-section-tag">Frequently Asked Questions</span>
+              <h2>Answers for Students, Trainers &amp; Teams</h2>
             </div>
           </div>
 

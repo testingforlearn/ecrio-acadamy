@@ -9,7 +9,7 @@ import {
   Smartphone,
   Sparkles,
 } from 'lucide-react';
-import { ECOSYSTEM_PARTNERS, SEGMENT_LEVELS, TRACKS } from '../data/academyData';
+import { ECOSYSTEM_PARTNERS, TRACKS } from '../data/academyData';
 
 const TRACK_ICONS = {
   T01: Bot,
@@ -20,7 +20,7 @@ const TRACK_ICONS = {
   T06: Smartphone,
 };
 
-export default function HeroSection({ onNavigate, onSelectSegment, onOpenEnroll }) {
+export default function HeroSection({ onNavigate, onOpenEnroll }) {
   return (
     <section id="top" className="ea-hero">
       <div className="ea-hero-grid-bg" />
@@ -29,25 +29,26 @@ export default function HeroSection({ onNavigate, onSelectSegment, onOpenEnroll 
           <div>
             <div className="ea-eyebrow">
               <Sparkles size={15} />
-              Track → Pathway → Course → Module Curriculum
+              Guided Engineering Curriculum
             </div>
             <h1>
-              Structured Mastery from <span className="ea-gradient-text">Foundation</span> to
-              Production Specialisation
+              Structured Mastery from <span className="ea-gradient-text">Core Foundations</span> to
+              Production Systems
             </h1>
             <p className="ea-hero-sub">
-              Explore a prerequisite-aware engineering curriculum spanning <strong>6 tracks</strong>,{' '}
-              <strong>18 guided pathways</strong>, <strong>41 modular courses</strong>, and{' '}
-              <strong>131 ordered modules</strong>. Select any card to open its dedicated page.
+              Follow a clear, step-by-step curriculum across <strong>6 engineering tracks</strong>,{' '}
+              <strong>18 guided pathways</strong>, <strong>41 courses</strong>, and{' '}
+              <strong>131 modules</strong>. Pick a track to explore its pathways, courses, weekly
+              study pace, and modules one level at a time.
             </p>
 
             <div className="ea-hero-actions">
               <button
                 type="button"
                 className="ea-btn ea-btn-primary"
-                onClick={() => onNavigate('/pathways')}
+                onClick={() => onNavigate('/tracks')}
               >
-                Explore Pathways <ArrowRight size={17} />
+                Explore Tracks <ArrowRight size={17} />
               </button>
               <button type="button" className="ea-btn ea-btn-outline-light" onClick={onOpenEnroll}>
                 Request Curriculum Access
@@ -55,20 +56,15 @@ export default function HeroSection({ onNavigate, onSelectSegment, onOpenEnroll 
             </div>
 
             <div className="ea-hero-highlights">
-              {SEGMENT_LEVELS.map((seg) => (
-                <button
-                  key={seg.id}
-                  type="button"
-                  onClick={() => onSelectSegment(seg.id)}
-                  className="ea-hero-segment-pill"
-                  title={`Open ${seg.id} (${seg.level}) courses`}
-                >
-                  <CheckCircle2 size={15} color="#34d399" />
-                  <span>
-                    <strong>{seg.id}</strong> ({seg.level} • {seg.courseCount})
-                  </span>
-                </button>
-              ))}
+              <span>
+                <CheckCircle2 size={16} color="#34d399" /> Beginner-Friendly Starting Paths
+              </span>
+              <span>
+                <CheckCircle2 size={16} color="#34d399" /> Weekly Time Estimates Per Course
+              </span>
+              <span>
+                <CheckCircle2 size={16} color="#34d399" /> 18 Real-World Capstones
+              </span>
             </div>
           </div>
 
@@ -76,10 +72,10 @@ export default function HeroSection({ onNavigate, onSelectSegment, onOpenEnroll 
             <div className="ea-panel-header">
               <div>
                 <div style={{ fontSize: '0.76rem', color: '#94a3b8', letterSpacing: '0.06em' }}>
-                  CURRICULUM ARCHITECTURE
+                  STEP-BY-STEP DISCOVERY
                 </div>
                 <strong style={{ fontSize: '1.04rem', color: '#f8fafc' }}>
-                  6 Engineering Tracks (T01 – T06)
+                  6 Engineering Tracks
                 </strong>
               </div>
               <span className="ea-live-dot">18 Pathways</span>
@@ -102,10 +98,8 @@ export default function HeroSection({ onNavigate, onSelectSegment, onOpenEnroll 
                       </span>
                       <div>
                         <h4>
-                          <span className="ea-mono" style={{ color: '#ff6b5b', marginRight: '6px' }}>
-                            {track.id}
-                          </span>
-                          {track.name}
+                          {track.name}{' '}
+                          <small className="ea-code-muted-dark">Track {track.id}</small>
                         </h4>
                         <p>{track.focus}</p>
                       </div>
@@ -117,10 +111,7 @@ export default function HeroSection({ onNavigate, onSelectSegment, onOpenEnroll 
             </div>
 
             <div className="ea-panel-footer">
-              <span>
-                Prerequisite-aware progression: <strong>Foundation</strong> →{' '}
-                <strong>Enrichment</strong> → <strong>Specialisation</strong>
-              </span>
+              <span>Click any track to view its pathways and estimated study pace.</span>
               <button
                 type="button"
                 className="ea-inline-link-btn"

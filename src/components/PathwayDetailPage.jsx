@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, BookOpen, Layers } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, BookOpen, Clock, Layers } from 'lucide-react';
 import { PATHWAYS, TRACKS } from '../data/academyData';
 
 const SEGMENT_CLASS = {
@@ -30,11 +30,11 @@ export default function PathwayDetailPage({ pathwayId, onNavigate }) {
 
           <div className="ea-section-head">
             <div>
-              <span className="ea-section-tag">18 Guided Pathways (P01 – P18)</span>
-              <h1>Prerequisite-Aware Engineering Pathways</h1>
+              <span className="ea-section-tag">Step 2: Choose a Pathway</span>
+              <h1>18 Guided Engineering Pathways</h1>
               <p>
-                Filter by track and click any pathway card to open its full ordered course
-                sequence from Foundation through Enrichment to Specialisation and Capstone.
+                Filter by track and click any pathway card to open its step-by-step course sequence
+                and total estimated time.
               </p>
             </div>
           </div>
@@ -54,7 +54,7 @@ export default function PathwayDetailPage({ pathwayId, onNavigate }) {
                 className={`ea-tab-btn ${trackFilter === track.id ? 'active' : ''}`}
                 onClick={() => setTrackFilter(track.id)}
               >
-                <span className="ea-mono">{track.id}</span> {track.name}
+                {track.name} <small className="ea-mono">({track.id})</small>
               </button>
             ))}
           </div>
@@ -67,32 +67,29 @@ export default function PathwayDetailPage({ pathwayId, onNavigate }) {
                 onClick={() => onNavigate(`/pathways/${pw.id}`)}
               >
                 <div className="ea-course-top">
-                  <span className="ea-course-id ea-mono">{pw.id}</span>
                   <span className="ea-seq-badge">{pw.courseCount} Courses</span>
+                  <small className="ea-code-muted">Pathway {pw.id}</small>
                 </div>
                 <div style={{ fontSize: '0.78rem', color: '#64748b', marginBottom: '6px' }}>
-                  {pw.trackId} • {pw.trackName}
+                  {pw.trackName} <small>(Track {pw.trackId})</small>
                 </div>
                 <h3>{pw.name}</h3>
                 <p className="ea-course-summary" style={{ marginBottom: '12px' }}>
                   <Award size={14} style={{ verticalAlign: 'middle', marginRight: '5px', color: '#df382c' }} />
                   <strong>Capstone:</strong> {pw.capstone}
                 </p>
-                <div className="ea-segment-counts-row">
-                  <span className="ea-seg-pill ea-seg-foundation">
-                    Foundation: {pw.segmentCounts.Foundation}
-                  </span>
-                  <span className="ea-seg-pill ea-seg-enrichment">
-                    Enrichment: {pw.segmentCounts.Enrichment}
-                  </span>
-                  <span className="ea-seg-pill ea-seg-specialisation">
-                    Specialisation: {pw.segmentCounts.Specialisation}
+                <div className="ea-course-meta">
+                  <span>
+                    <Clock size={14} /> {pw.duration}
                   </span>
                 </div>
-                <div className="ea-course-actions" style={{ marginTop: 'auto', paddingTop: '8px' }}>
-                  <span className="ea-origin-label">Ordered Sequence</span>
+                <div className="ea-course-actions" style={{ marginTop: 'auto', paddingTop: '4px' }}>
+                  <span className="ea-origin-label">
+                    {pw.segmentCounts.Foundation}F • {pw.segmentCounts.Enrichment}E •{' '}
+                    {pw.segmentCounts.Specialisation}S
+                  </span>
                   <span className="ea-inline-link-btn ea-inline-link-primary">
-                    Open Pathway <ArrowRight size={15} />
+                    View Courses <ArrowRight size={15} />
                   </span>
                 </div>
               </article>
@@ -125,9 +122,9 @@ export default function PathwayDetailPage({ pathwayId, onNavigate }) {
           <button
             type="button"
             className="ea-back-btn ea-back-btn-dark"
-            onClick={() => onNavigate('/pathways')}
+            onClick={() => onNavigate(`/tracks/${currentPathway.trackId}`)}
           >
-            <ArrowLeft size={16} /> All Pathways
+            <ArrowLeft size={16} /> Back to {currentPathway.trackName}
           </button>
           <span className="ea-breadcrumb-trail">
             Home /{' '}
@@ -136,24 +133,25 @@ export default function PathwayDetailPage({ pathwayId, onNavigate }) {
               className="ea-crumb-link"
               onClick={() => onNavigate(`/tracks/${currentPathway.trackId}`)}
             >
-              {currentPathway.trackId}
+              {currentPathway.trackName}
             </button>{' '}
-            / {currentPathway.id}
+            / {currentPathway.name} <small className="ea-code-muted-dark">(Pathway {currentPathway.id})</small>
           </span>
         </div>
 
         <div className="ea-pathway-banner">
           <div>
             <div className="ea-pathway-banner-meta">
-              <span className="ea-mono">{currentPathway.trackId}</span>
-              <span>•</span>
               <span>{currentPathway.trackName}</span>
               <span>•</span>
-              <span className="ea-mono">{currentPathway.id}</span>
+              <small>Track {currentPathway.trackId}</small>
+              <span>•</span>
+              <small>Pathway {currentPathway.id}</small>
             </div>
             <h1>{currentPathway.name}</h1>
             <p style={{ color: '#cbd5e1', margin: '8px 0 0', fontSize: '0.94rem' }}>
-              {currentPathway.courseCount} ordered courses progressing from Foundation ({currentPathway.segmentCounts.Foundation}) → Enrichment ({currentPathway.segmentCounts.Enrichment}) → Specialisation ({currentPathway.segmentCounts.Specialisation}).
+              {currentPathway.courseCount} ordered courses ({currentPathway.duration}). Click any
+              course card to open its modules.
             </p>
           </div>
 
@@ -174,9 +172,10 @@ export default function PathwayDetailPage({ pathwayId, onNavigate }) {
               className={`ea-pathway-select-btn ${pw.id === currentPathway.id ? 'active' : ''}`}
               onClick={() => onNavigate(`/pathways/${pw.id}`)}
             >
-              <span className="ea-mono">{pw.id}</span>
               <span>{pw.name}</span>
-              <span className="ea-pw-count">{pw.courseCount} courses</span>
+              <small className="ea-pw-count">
+                {pw.id} • {pw.courseCount} courses
+              </small>
             </button>
           ))}
         </div>
@@ -203,18 +202,21 @@ export default function PathwayDetailPage({ pathwayId, onNavigate }) {
                     onClick={() => onNavigate(`/courses/${item.courseId}`)}
                   >
                     <div className="ea-seq-card-top">
-                      <span className="ea-seq-num">Seq {item.seq}</span>
-                      <span className="ea-mono ea-seq-code">{item.courseId}</span>
+                      <span className="ea-seq-num">Step {item.seq}</span>
+                      <small className="ea-code-muted-dark">Course {item.courseId}</small>
                     </div>
                     <h4>{item.courseName}</h4>
                     <p>{item.project}</p>
+                    <div className="ea-seq-duration">
+                      <Clock size={13} /> {item.duration}
+                    </div>
                     <div className="ea-seq-card-foot">
                       <span>
                         <BookOpen size={13} /> {item.modules.length}{' '}
                         {item.modules.length === 1 ? 'Module' : 'Modules'}
                       </span>
                       <span>
-                        <Layers size={13} /> Open Course →
+                        <Layers size={13} /> View Modules →
                       </span>
                     </div>
                   </button>
