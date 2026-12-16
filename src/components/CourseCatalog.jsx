@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, GitBranch, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, GitBranch, Search } from 'lucide-react';
 import { COURSES, PATHWAYS, TRACKS } from '../data/academyData';
 
 const SEGMENTS = [
@@ -22,7 +22,7 @@ export default function CourseCatalog({
   onPathwayChange,
   activeSegment,
   onSegmentChange,
-  onSelectCourse,
+  onNavigate,
 }) {
   const [query, setQuery] = useState('');
 
@@ -34,7 +34,6 @@ export default function CourseCatalog({
   const filteredCourses = useMemo(() => {
     const q = query.trim().toLowerCase();
 
-    // If a specific pathway is selected, preserve its exact prerequisite-aware Sequence order
     if (activePathway !== 'All') {
       const pw = PATHWAYS.find((p) => p.id === activePathway);
       if (!pw) return [];
@@ -70,16 +69,22 @@ export default function CourseCatalog({
   }, [activeTrack, activePathway, activeSegment, query]);
 
   return (
-    <section id="courses" className="ea-section ea-section-light">
+    <section id="courses" className="ea-section ea-section-light ea-page-section">
       <div className="ea-container">
+        <div className="ea-breadcrumb">
+          <button type="button" className="ea-back-btn" onClick={() => onNavigate('/')}>
+            <ArrowLeft size={16} /> Back to Home
+          </button>
+          <span className="ea-breadcrumb-trail">Home / Course Catalog</span>
+        </div>
+
         <div className="ea-section-head">
           <div>
             <span className="ea-section-tag">Full Course Catalog (F01 – S19)</span>
-            <h2>41 Modular Courses Across Foundation, Enrichment &amp; Specialisation</h2>
+            <h1>41 Modular Courses Across Foundation, Enrichment &amp; Specialisation</h1>
             <p>
-              Filter by Track, Pathway, or Segment level. Selecting a Pathway orders courses by
-              their exact prerequisite-aware sequence. Click any course to inspect its modules and
-              deliverables.
+              Filter by Track, Pathway, or Segment level. Click any course card to open its
+              dedicated page with ordered modules, deliverables, and pathway links.
             </p>
           </div>
         </div>
@@ -143,9 +148,7 @@ export default function CourseCatalog({
                 onChange={(e) => onPathwayChange(e.target.value)}
                 aria-label="Filter by Pathway"
               >
-                <option value="All">
-                  All Pathways ({availablePathways.length})
-                </option>
+                <option value="All">All Pathways ({availablePathways.length})</option>
                 {availablePathways.map((pw) => (
                   <option key={pw.id} value={pw.id}>
                     {pw.id}: {pw.name}
@@ -216,7 +219,11 @@ export default function CourseCatalog({
         ) : (
           <div className="ea-courses-grid">
             {filteredCourses.map((course) => (
-              <article key={course.id} className="ea-course-card">
+              <article
+                key={course.id}
+                className="ea-course-card ea-clickable-card"
+                onClick={() => onNavigate(`/courses/${course.id}`)}
+              >
                 <div className="ea-course-top">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <span className="ea-course-id ea-mono">{course.id}</span>
@@ -256,14 +263,9 @@ export default function CourseCatalog({
 
                 <div className="ea-course-actions">
                   <span className="ea-origin-label">{course.trackIds.join(' · ')}</span>
-                  <button
-                    type="button"
-                    className="ea-btn ea-btn-primary"
-                    style={{ padding: '9px 15px', fontSize: '0.84rem' }}
-                    onClick={() => onSelectCourse(course)}
-                  >
-                    Modules &amp; Pathways
-                  </button>
+                  <span className="ea-inline-link-btn ea-inline-link-primary">
+                    Open Course <ArrowRight size={15} />
+                  </span>
                 </div>
               </article>
             ))}

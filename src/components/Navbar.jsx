@@ -2,32 +2,53 @@ import { useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import ecrioLogo from '../assets/ecrio-logo.png';
 
-export default function Navbar({ onOpenEnroll }) {
+export default function Navbar({ currentPath, onNavigate, onOpenEnroll }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems = [
-    { label: 'Tracks', href: '#tracks' },
-    { label: 'Pathways', href: '#pathways' },
-    { label: 'Courses', href: '#courses' },
-    { label: 'Capstones', href: '#capstones' },
-    { label: 'Segmentation', href: '#programs' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'Home', route: '/' },
+    { label: 'Tracks', route: '/tracks' },
+    { label: 'Pathways', route: '/pathways' },
+    { label: 'Courses', route: '/courses' },
+    { label: 'Capstones', route: '/capstones' },
+    { label: 'Segmentation', route: '/segmentation' },
   ];
+
+  const isActive = (route) => {
+    if (route === '/') return currentPath === '/';
+    return currentPath === route || currentPath.startsWith(`${route}/`);
+  };
+
+  const handleNav = (route) => {
+    setMobileOpen(false);
+    onNavigate(route);
+  };
 
   return (
     <header className="ea-navbar">
       <div className="ea-container ea-navbar-inner">
-        <a href="#top" className="ea-brand" aria-label="Ecrio Academy Home">
+        <button
+          type="button"
+          className="ea-brand"
+          style={{ border: 'none', background: 'transparent', padding: 0, cursor: 'pointer' }}
+          aria-label="Ecrio Academy Home"
+          onClick={() => handleNav('/')}
+        >
           <img src={ecrioLogo} alt="Ecrio" className="ea-logo-img" />
           <span className="ea-brand-divider" aria-hidden="true" />
           <span className="ea-brand-pill">Academy</span>
-        </a>
+        </button>
 
         <nav className="ea-nav-links" aria-label="Primary Navigation">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href}>
+            <button
+              key={item.route}
+              type="button"
+              className={`ea-nav-link-btn ${isActive(item.route) ? 'active' : ''}`}
+              onClick={() => handleNav(item.route)}
+            >
               {item.label}
-            </a>
+            </button>
           ))}
           <a
             href="https://ecrio.com/"
@@ -41,9 +62,13 @@ export default function Navbar({ onOpenEnroll }) {
         </nav>
 
         <div className="ea-nav-actions">
-          <a href="#courses" className="ea-btn ea-btn-outline-dark ea-btn-nav">
+          <button
+            type="button"
+            className="ea-btn ea-btn-outline-dark ea-btn-nav"
+            onClick={() => handleNav('/courses')}
+          >
             Course Catalog
-          </a>
+          </button>
           <button
             type="button"
             className="ea-btn ea-btn-primary ea-btn-nav"
@@ -67,9 +92,15 @@ export default function Navbar({ onOpenEnroll }) {
       {mobileOpen && (
         <div className="ea-mobile-menu">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}>
+            <button
+              key={item.route}
+              type="button"
+              className={`ea-nav-link-btn ${isActive(item.route) ? 'active' : ''}`}
+              style={{ justifyContent: 'flex-start', padding: '6px 0' }}
+              onClick={() => handleNav(item.route)}
+            >
               {item.label}
-            </a>
+            </button>
           ))}
           <a
             href="https://ecrio.com/"
@@ -82,13 +113,13 @@ export default function Navbar({ onOpenEnroll }) {
             <ArrowUpRight size={14} />
           </a>
           <div className="ea-mobile-actions">
-            <a
-              href="#courses"
+            <button
+              type="button"
               className="ea-btn ea-btn-outline-dark"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => handleNav('/courses')}
             >
               Course Catalog
-            </a>
+            </button>
             <button
               type="button"
               className="ea-btn ea-btn-primary"

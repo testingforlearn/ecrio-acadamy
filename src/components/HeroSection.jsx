@@ -20,7 +20,7 @@ const TRACK_ICONS = {
   T06: Smartphone,
 };
 
-export default function HeroSection({ onSelectTrack, onSelectSegment, onOpenEnroll }) {
+export default function HeroSection({ onNavigate, onSelectSegment, onOpenEnroll }) {
   return (
     <section id="top" className="ea-hero">
       <div className="ea-hero-grid-bg" />
@@ -38,14 +38,17 @@ export default function HeroSection({ onSelectTrack, onSelectSegment, onOpenEnro
             <p className="ea-hero-sub">
               Explore a prerequisite-aware engineering curriculum spanning <strong>6 tracks</strong>,{' '}
               <strong>18 guided pathways</strong>, <strong>41 modular courses</strong>, and{' '}
-              <strong>131 ordered modules</strong> across AI/ML, Edge HPC, Industrial IoT, Robotics,
-              Extended Reality, and Software Engineering.
+              <strong>131 ordered modules</strong>. Select any card to open its dedicated page.
             </p>
 
             <div className="ea-hero-actions">
-              <a href="#pathways" className="ea-btn ea-btn-primary">
+              <button
+                type="button"
+                className="ea-btn ea-btn-primary"
+                onClick={() => onNavigate('/pathways')}
+              >
                 Explore Pathways <ArrowRight size={17} />
-              </a>
+              </button>
               <button type="button" className="ea-btn ea-btn-outline-light" onClick={onOpenEnroll}>
                 Request Curriculum Access
               </button>
@@ -58,7 +61,7 @@ export default function HeroSection({ onSelectTrack, onSelectSegment, onOpenEnro
                   type="button"
                   onClick={() => onSelectSegment(seg.id)}
                   className="ea-hero-segment-pill"
-                  title={`Filter courses by ${seg.id} (${seg.level})`}
+                  title={`Open ${seg.id} (${seg.level}) courses`}
                 >
                   <CheckCircle2 size={15} color="#34d399" />
                   <span>
@@ -90,7 +93,7 @@ export default function HeroSection({ onSelectTrack, onSelectSegment, onOpenEnro
                     key={track.id}
                     type="button"
                     className="ea-sdk-item"
-                    onClick={() => onSelectTrack(track.id)}
+                    onClick={() => onNavigate(`/tracks/${track.id}`)}
                     style={{ textAlign: 'left', width: '100%' }}
                   >
                     <div className="ea-sdk-item-left">
@@ -118,9 +121,14 @@ export default function HeroSection({ onSelectTrack, onSelectSegment, onOpenEnro
                 Prerequisite-aware progression: <strong>Foundation</strong> →{' '}
                 <strong>Enrichment</strong> → <strong>Specialisation</strong>
               </span>
-              <a href="#courses" style={{ color: '#ff6b5b', fontWeight: 600, whiteSpace: 'nowrap' }}>
+              <button
+                type="button"
+                className="ea-inline-link-btn"
+                style={{ color: '#ff6b5b', fontWeight: 600, whiteSpace: 'nowrap' }}
+                onClick={() => onNavigate('/courses')}
+              >
                 All 41 Courses →
-              </a>
+              </button>
             </div>
           </div>
         </div>

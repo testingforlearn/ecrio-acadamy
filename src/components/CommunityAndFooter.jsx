@@ -1,16 +1,8 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, Layers } from 'lucide-react';
-import { FAQS, SEGMENT_LEVELS, TRACKS } from '../data/academyData';
+import { TRACKS } from '../data/academyData';
 import ecrioLogo from '../assets/ecrio-logo.png';
 
-const SEGMENT_CLASS = {
-  Foundation: 'ea-seg-foundation',
-  Enrichment: 'ea-seg-enrichment',
-  Specialisation: 'ea-seg-specialisation',
-};
-
-export default function CommunityAndFooter({ showFooter = true }) {
-  const [openFaq, setOpenFaq] = useState(0);
+export default function CommunityAndFooter({ showFooter = true, onNavigate, onSelectSegment }) {
   const [formState, setFormState] = useState({
     name: '',
     email: '',
@@ -26,89 +18,6 @@ export default function CommunityAndFooter({ showFooter = true }) {
 
   return (
     <>
-      <section className="ea-section">
-        <div className="ea-container">
-          <div className="ea-section-head">
-            <div>
-              <span className="ea-section-tag">3-Tier Curriculum Segmentation</span>
-              <h2>Foundation, Enrichment &amp; Specialisation Explained</h2>
-              <p>
-                Every course is classified into one of three progressive segments, ensuring clean
-                advancement from Foundational prerequisites to Intermediate Enrichment and Advanced
-                Specialisation.
-              </p>
-            </div>
-          </div>
-
-          <div className="ea-testimonials-grid">
-            {SEGMENT_LEVELS.map((seg) => (
-              <article key={seg.id} className="ea-quote-card">
-                <div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '10px',
-                      marginBottom: '14px',
-                    }}
-                  >
-                    <span className={`ea-seg-pill ${SEGMENT_CLASS[seg.id]}`}>{seg.stage}</span>
-                    <span className="ea-mono" style={{ fontSize: '0.78rem', color: '#4b5563' }}>
-                      {seg.codeRange}
-                    </span>
-                  </div>
-                  <h3 style={{ fontSize: '1.22rem', marginBottom: '8px' }}>{seg.level}</h3>
-                  <p className="ea-quote-text" style={{ marginBottom: '12px' }}>
-                    {seg.summary}
-                  </p>
-                </div>
-
-                <div className="ea-quote-author">
-                  <strong>Typical Project Deliverables</strong>
-                  <span>{seg.deliverables}</span>
-                  <span className="ea-quote-vertical">
-                    <Layers size={12} style={{ verticalAlign: 'middle', marginRight: '5px' }} />
-                    {seg.courseCount} Unique Courses
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="faq" className="ea-section ea-section-light">
-        <div className="ea-container">
-          <div className="ea-section-head" style={{ justifyContent: 'center', textAlign: 'center' }}>
-            <div>
-              <span className="ea-section-tag">Curriculum FAQ</span>
-              <h2>How Tracks, Pathways &amp; Segments Work</h2>
-            </div>
-          </div>
-
-          <div className="ea-faq-list">
-            {FAQS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={item.q} className="ea-faq-item">
-                  <button
-                    type="button"
-                    className="ea-faq-trigger"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                  >
-                    <span>{item.q}</span>
-                    {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-                  </button>
-                  {isOpen && <div className="ea-faq-body">{item.a}</div>}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       <section id="enroll" className="ea-section">
         <div className="ea-container">
           <div className="ea-cta-banner">
@@ -181,11 +90,16 @@ export default function CommunityAndFooter({ showFooter = true }) {
           <div className="ea-container">
             <div className="ea-footer-grid">
               <div>
-                <div className="ea-brand" style={{ marginBottom: '12px' }}>
+                <button
+                  type="button"
+                  className="ea-brand"
+                  style={{ marginBottom: '12px', border: 'none', background: 'transparent', padding: 0 }}
+                  onClick={() => onNavigate('/')}
+                >
                   <img src={ecrioLogo} alt="Ecrio" className="ea-logo-img" />
                   <span className="ea-brand-divider" aria-hidden="true" />
                   <span className="ea-brand-pill">Academy</span>
-                </div>
+                </button>
                 <p style={{ fontSize: '0.88rem', maxWidth: '320px', margin: '0 0 14px' }}>
                   Structured engineering education spanning 6 Tracks, 18 Pathways, 41 Courses, and
                   131 ordered Modules from Foundation to Specialisation.
@@ -197,9 +111,13 @@ export default function CommunityAndFooter({ showFooter = true }) {
                 <ul>
                   {TRACKS.slice(0, 3).map((t) => (
                     <li key={t.id}>
-                      <a href="#tracks">
+                      <button
+                        type="button"
+                        className="ea-footer-link-btn"
+                        onClick={() => onNavigate(`/tracks/${t.id}`)}
+                      >
                         {t.id} {t.name}
-                      </a>
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -210,9 +128,13 @@ export default function CommunityAndFooter({ showFooter = true }) {
                 <ul>
                   {TRACKS.slice(3).map((t) => (
                     <li key={t.id}>
-                      <a href="#tracks">
+                      <button
+                        type="button"
+                        className="ea-footer-link-btn"
+                        onClick={() => onNavigate(`/tracks/${t.id}`)}
+                      >
                         {t.id} {t.name}
-                      </a>
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -222,16 +144,40 @@ export default function CommunityAndFooter({ showFooter = true }) {
                 <h5>Segmentation</h5>
                 <ul>
                   <li>
-                    <a href="#courses">Foundation (Foundational • F01–F09)</a>
+                    <button
+                      type="button"
+                      className="ea-footer-link-btn"
+                      onClick={() => onSelectSegment('Foundation')}
+                    >
+                      Foundation (Foundational • F01–F09)
+                    </button>
                   </li>
                   <li>
-                    <a href="#courses">Enrichment (Intermediate • E01–E13)</a>
+                    <button
+                      type="button"
+                      className="ea-footer-link-btn"
+                      onClick={() => onSelectSegment('Enrichment')}
+                    >
+                      Enrichment (Intermediate • E01–E13)
+                    </button>
                   </li>
                   <li>
-                    <a href="#courses">Specialisation (Advanced • S01–S19)</a>
+                    <button
+                      type="button"
+                      className="ea-footer-link-btn"
+                      onClick={() => onSelectSegment('Specialisation')}
+                    >
+                      Specialisation (Advanced • S01–S19)
+                    </button>
                   </li>
                   <li>
-                    <a href="#capstones">18 Pathway Capstones</a>
+                    <button
+                      type="button"
+                      className="ea-footer-link-btn"
+                      onClick={() => onNavigate('/capstones')}
+                    >
+                      18 Pathway Capstones
+                    </button>
                   </li>
                 </ul>
               </div>

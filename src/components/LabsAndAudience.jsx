@@ -1,11 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Award, CheckCircle2, Layers } from 'lucide-react';
-import { AUDIENCE_TABS, PATHWAYS, TRACKS } from '../data/academyData';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, ChevronDown, ChevronUp, Layers } from 'lucide-react';
+import { AUDIENCE_TABS, FAQS, PATHWAYS, SEGMENT_LEVELS, TRACKS } from '../data/academyData';
 
-export default function LabsAndAudience({ onSelectPathway, onOpenEnroll }) {
+const SEGMENT_CLASS = {
+  Foundation: 'ea-seg-foundation',
+  Enrichment: 'ea-seg-enrichment',
+  Specialisation: 'ea-seg-specialisation',
+};
+
+export function CapstonesPage({ onNavigate }) {
   const [selectedTrackFilter, setSelectedTrackFilter] = useState('All');
-  const [audienceKey, setAudienceKey] = useState('segmentation');
-  const activeAudience = AUDIENCE_TABS[audienceKey];
 
   const visiblePathways = useMemo(() => {
     if (selectedTrackFilter === 'All') return PATHWAYS;
@@ -13,73 +17,170 @@ export default function LabsAndAudience({ onSelectPathway, onOpenEnroll }) {
   }, [selectedTrackFilter]);
 
   return (
+    <section id="capstones" className="ea-section ea-section-dark ea-page-section">
+      <div className="ea-container">
+        <div className="ea-breadcrumb ea-breadcrumb-dark">
+          <button
+            type="button"
+            className="ea-back-btn ea-back-btn-dark"
+            onClick={() => onNavigate('/')}
+          >
+            <ArrowLeft size={16} /> Back to Home
+          </button>
+          <span className="ea-breadcrumb-trail">Home / Pathway Capstones</span>
+        </div>
+
+        <div className="ea-section-head">
+          <div>
+            <span className="ea-section-tag">18 Pathway Capstones (P01 – P18)</span>
+            <h1>Real-World Capstone Systems Across Every Pathway</h1>
+            <p>
+              Each pathway integrates its Foundation, Enrichment, and Specialisation projects into a
+              cohesive end-to-end engineering capstone. Click any card to inspect its pathway
+              sequence.
+            </p>
+          </div>
+        </div>
+
+        <div className="ea-explorer-track-tabs" style={{ marginBottom: '26px' }}>
+          <button
+            type="button"
+            className={`ea-explorer-tab ${selectedTrackFilter === 'All' ? 'active' : ''}`}
+            onClick={() => setSelectedTrackFilter('All')}
+          >
+            All 18 Capstones
+          </button>
+          {TRACKS.map((track) => (
+            <button
+              key={track.id}
+              type="button"
+              className={`ea-explorer-tab ${selectedTrackFilter === track.id ? 'active' : ''}`}
+              onClick={() => setSelectedTrackFilter(track.id)}
+            >
+              <span className="ea-mono">{track.id}</span> {track.name}
+            </button>
+          ))}
+        </div>
+
+        <div className="ea-capstones-grid">
+          {visiblePathways.map((pw) => (
+            <article
+              key={pw.id}
+              className="ea-lab-card ea-clickable-card"
+              onClick={() => onNavigate(`/pathways/${pw.id}`)}
+            >
+              <div className="ea-lab-header">
+                <span className="ea-lab-badge">
+                  {pw.trackId} • {pw.trackName}
+                </span>
+                <span className="ea-lab-sdk">{pw.id}</span>
+              </div>
+              <h3>{pw.capstone}</h3>
+              <div className="ea-lab-hw">
+                <Layers size={15} /> Pathway: {pw.name}
+              </div>
+              <div className="ea-lab-metrics">
+                <span className="ea-lab-metric ea-lab-metric-found">
+                  Foundation: {pw.segmentCounts.Foundation}
+                </span>
+                <span className="ea-lab-metric ea-lab-metric-enrich">
+                  Enrichment: {pw.segmentCounts.Enrichment}
+                </span>
+                <span className="ea-lab-metric ea-lab-metric-spec">
+                  Specialisation: {pw.segmentCounts.Specialisation}
+                </span>
+              </div>
+              <div style={{ marginTop: '6px' }}>
+                <span
+                  className="ea-inline-link-btn"
+                  style={{ color: '#ff6b5b', fontSize: '0.84rem' }}
+                >
+                  Inspect {pw.courseCount}-Course Sequence <ArrowRight size={14} />
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function SegmentationPage({ onNavigate, onSelectSegment, onOpenEnroll }) {
+  const [audienceKey, setAudienceKey] = useState('segmentation');
+  const [openFaq, setOpenFaq] = useState(0);
+  const activeAudience = AUDIENCE_TABS[audienceKey];
+
+  return (
     <>
-      <section id="capstones" className="ea-section ea-section-dark">
+      <section className="ea-section ea-page-section">
         <div className="ea-container">
+          <div className="ea-breadcrumb">
+            <button type="button" className="ea-back-btn" onClick={() => onNavigate('/')}>
+              <ArrowLeft size={16} /> Back to Home
+            </button>
+            <span className="ea-breadcrumb-trail">Home / Segmentation, Delivery &amp; FAQ</span>
+          </div>
+
           <div className="ea-section-head">
             <div>
-              <span className="ea-section-tag">18 Pathway Capstones (P01 – P18)</span>
-              <h2>Real-World Capstone Systems Across Every Pathway</h2>
+              <span className="ea-section-tag">3-Tier Curriculum Segmentation</span>
+              <h1>Foundation, Enrichment &amp; Specialisation Explained</h1>
               <p>
-                Each pathway integrates its Foundation, Enrichment, and Specialisation projects into
-                a cohesive end-to-end engineering capstone.
+                Every course is classified into one of three progressive segments. Click any stage
+                card below to browse its courses in the catalog.
               </p>
             </div>
           </div>
 
-          <div className="ea-explorer-track-tabs" style={{ marginBottom: '26px' }}>
-            <button
-              type="button"
-              className={`ea-explorer-tab ${selectedTrackFilter === 'All' ? 'active' : ''}`}
-              onClick={() => setSelectedTrackFilter('All')}
-            >
-              All 18 Capstones
-            </button>
-            {TRACKS.map((track) => (
-              <button
-                key={track.id}
-                type="button"
-                className={`ea-explorer-tab ${selectedTrackFilter === track.id ? 'active' : ''}`}
-                onClick={() => setSelectedTrackFilter(track.id)}
+          <div className="ea-testimonials-grid">
+            {SEGMENT_LEVELS.map((seg) => (
+              <article
+                key={seg.id}
+                className="ea-quote-card ea-clickable-card"
+                onClick={() => onSelectSegment(seg.id)}
               >
-                <span className="ea-mono">{track.id}</span> {track.name}
-              </button>
-            ))}
-          </div>
-
-          <div className="ea-capstones-grid">
-            {visiblePathways.map((pw) => (
-              <article key={pw.id} className="ea-lab-card">
-                <div className="ea-lab-header">
-                  <span className="ea-lab-badge">
-                    {pw.trackId} • {pw.trackName}
-                  </span>
-                  <span className="ea-lab-sdk">{pw.id}</span>
-                </div>
-                <h3>{pw.capstone}</h3>
-                <div className="ea-lab-hw">
-                  <Layers size={15} /> Pathway: {pw.name}
-                </div>
-                <div className="ea-lab-metrics">
-                  <span className="ea-lab-metric ea-lab-metric-found">
-                    Foundation: {pw.segmentCounts.Foundation}
-                  </span>
-                  <span className="ea-lab-metric ea-lab-metric-enrich">
-                    Enrichment: {pw.segmentCounts.Enrichment}
-                  </span>
-                  <span className="ea-lab-metric ea-lab-metric-spec">
-                    Specialisation: {pw.segmentCounts.Specialisation}
-                  </span>
-                </div>
-                <div style={{ marginTop: '6px' }}>
-                  <button
-                    type="button"
-                    className="ea-inline-link-btn"
-                    style={{ color: '#ff6b5b', fontSize: '0.84rem' }}
-                    onClick={() => onSelectPathway(pw.id)}
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '10px',
+                      marginBottom: '14px',
+                    }}
                   >
-                    Inspect {pw.courseCount}-Course Sequence →
-                  </button>
+                    <span className={`ea-seg-pill ${SEGMENT_CLASS[seg.id]}`}>{seg.stage}</span>
+                    <span className="ea-mono" style={{ fontSize: '0.78rem', color: '#4b5563' }}>
+                      {seg.codeRange}
+                    </span>
+                  </div>
+                  <h3 style={{ fontSize: '1.22rem', marginBottom: '8px' }}>{seg.level}</h3>
+                  <p className="ea-quote-text" style={{ marginBottom: '12px' }}>
+                    {seg.summary}
+                  </p>
+                </div>
+
+                <div className="ea-quote-author">
+                  <strong>Typical Project Deliverables</strong>
+                  <span>{seg.deliverables}</span>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '8px',
+                      marginTop: '10px',
+                    }}
+                  >
+                    <span className="ea-quote-vertical" style={{ marginTop: 0 }}>
+                      <Layers size={12} style={{ verticalAlign: 'middle', marginRight: '5px' }} />
+                      {seg.courseCount} Unique Courses
+                    </span>
+                    <span className="ea-inline-link-btn ea-inline-link-primary">
+                      View Courses <ArrowRight size={14} />
+                    </span>
+                  </div>
                 </div>
               </article>
             ))}
@@ -143,10 +244,7 @@ export default function LabsAndAudience({ onSelectPathway, onOpenEnroll }) {
                 className="ea-btn ea-btn-primary"
                 onClick={
                   audienceKey === 'segmentation'
-                    ? () => {
-                        const el = document.getElementById('pathways');
-                        if (el) el.scrollIntoView({ behavior: 'smooth' });
-                      }
+                    ? () => onNavigate('/pathways')
                     : onOpenEnroll
                 }
               >
@@ -185,6 +283,39 @@ export default function LabsAndAudience({ onSelectPathway, onOpenEnroll }) {
           </div>
         </div>
       </section>
+
+      <section id="faq" className="ea-section">
+        <div className="ea-container">
+          <div className="ea-section-head" style={{ justifyContent: 'center', textAlign: 'center' }}>
+            <div>
+              <span className="ea-section-tag">Curriculum FAQ</span>
+              <h2>How Tracks, Pathways &amp; Segments Work</h2>
+            </div>
+          </div>
+
+          <div className="ea-faq-list">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q} className="ea-faq-item">
+                  <button
+                    type="button"
+                    className="ea-faq-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                  >
+                    <span>{item.q}</span>
+                    {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                  </button>
+                  {isOpen && <div className="ea-faq-body">{item.a}</div>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
+
+export default CapstonesPage;
